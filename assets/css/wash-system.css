@@ -161,8 +161,9 @@
     align-content: center;
     column-gap: 1.5rem;
   }
-  .ws.is-live .ws-figure { width: auto; height: calc(100svh - var(--top) - 2rem); aspect-ratio: 1; }
-  .ws.is-live .ws-svg { height: 100%; }
+  .ws.is-live .ws-stage { --fig: min(100svh - var(--top) - 2rem, 62vw - 3rem); }
+  .ws.is-live .ws-figure { width: var(--fig); height: var(--fig); aspect-ratio: auto; }
+  .ws.is-live .ws-svg { width: var(--fig); height: var(--fig); }
   .ws.is-live .ws-stages, .ws.is-live .ws-wash { align-self: start; }
   .ws.is-live .ws-cue, .ws.is-live .ws-meter { justify-self: start; }
 }
@@ -175,23 +176,33 @@
 
 /* ---------- Live, wide: cards around the drawing, joined by leader lines ---------- */
 @media (min-width: 1080px) and (min-height: 640px) {
-  .ws.is-live .ws-stage { --col: clamp(15rem, 18vw, 18rem); display: block; padding: 0; }
+  /* One explicit size for the drawing. Safari collapses an SVG sized by a percentage
+     height inside an inset box, so nothing here depends on percentages.
+     --edge wraps the cards around the drawing, so they stay beside it on any width. */
+  .ws.is-live .ws-stage {
+    --col: clamp(15rem, 18vw, 18rem);
+    --fig: min(100svh - var(--top) - 2.5rem, 100vw - 2 * var(--gutter) - 2 * var(--col) - 3rem, 110rem - 2 * var(--col) - 3rem);
+    --edge: max(var(--gutter), (100vw - var(--fig) - 2 * var(--col) - 3rem) / 2);
+    display: block;
+    padding: 0;
+  }
   .ws.is-live .ws-figure {
     position: absolute;
-    width: auto;
-    height: auto;
-    aspect-ratio: auto;
     top: calc(var(--top) + 1rem);
-    bottom: 1rem;
-    left: calc(var(--gutter) + var(--col) + 1.5rem);
-    right: calc(var(--gutter) + var(--col) + 1.5rem);
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    width: var(--fig);
+    height: var(--fig);
+    aspect-ratio: auto;
+    translate: -50% 0;
   }
-  .ws.is-live .ws-svg { height: 100%; }
+  .ws.is-live .ws-svg { width: var(--fig); height: var(--fig); }
   .ws-leaders { display: block; }
   .ws.is-live .ws-cue, .ws.is-live .ws-meter { position: absolute; left: 50%; bottom: 1.5rem; translate: -50% 0; }
   .ws.is-live .ws-stages {
     position: absolute;
-    inset: calc(var(--top) + 1.25rem) var(--gutter) 1.25rem;
+    inset: calc(var(--top) + 1.25rem) var(--edge) 1.25rem;
     grid-template-columns: var(--col) minmax(0, 1fr) var(--col);
     grid-template-rows: repeat(3, minmax(0, 1fr));
     gap: 1rem 1.5rem;
@@ -209,7 +220,7 @@
   .ws.is-live .ws-wash {
     position: absolute;
     top: calc(var(--top) + 1.25rem);
-    left: var(--gutter);
+    left: var(--edge);
     width: var(--col);
     display: block;
   }

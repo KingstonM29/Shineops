@@ -362,6 +362,9 @@ function play(root, svg, stages, pipes, balloons) {
     onRefresh: () => layoutLeaders(svg, overlay, stages, leaders),
   });
   layoutLeaders(svg, overlay, stages, leaders);
+  // Safari often lays out before web fonts and images land; re-measure once they do.
+  document.fonts?.ready.then(() => ScrollTrigger.refresh());
+  window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 }
 
 const root = document.querySelector('[data-wash]');
