@@ -1,3 +1,81 @@
-<section id="reviews" class="reviews" aria-labelledby="reviews-title">
-  <h2 id="reviews-title">Reviews</h2>
+<section id="reviews" class="reviews" aria-labelledby="reviews-title" data-reviews>
+  <div class="reviews__stage" data-reviews-stage>
+    <div class="reviews__scene" aria-hidden="true" data-reviews-camera>
+      <div class="reviews__sky"></div>
+      <canvas class="reviews__stars" data-reviews-stars></canvas>
+      <div class="reviews__aurora" data-reviews-aurora><span></span><span></span></div>
+      <svg class="reviews__skyline" data-reviews-skyline viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" focusable="false">
+        <defs>
+          <linearGradient id="rv-tower" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0D1D44"/>
+            <stop offset="0.35" stop-color="#060E22"/>
+            <stop offset="1" stop-color="#03070F"/>
+          </linearGradient>
+          <pattern id="rv-windows" width="14" height="18" patternUnits="userSpaceOnUse">
+            <rect x="4" y="5" width="4" height="6" fill="#8FA6FF" fill-opacity="0.13"/>
+          </pattern>
+          <g id="rv-towers">
+            <rect x="0" y="140" width="90" height="120"/>
+            <rect x="86" y="90" width="60" height="170"/>
+            <rect x="142" y="165" width="110" height="95"/>
+            <rect x="248" y="50" width="70" height="210"/>
+            <rect x="314" y="120" width="120" height="140"/>
+            <rect x="430" y="25" width="54" height="235"/>
+            <rect x="480" y="100" width="100" height="160"/>
+            <rect x="576" y="140" width="80" height="120"/>
+            <rect x="652" y="70" width="130" height="190"/>
+            <rect x="778" y="10" width="64" height="250"/>
+            <rect x="838" y="110" width="110" height="150"/>
+            <rect x="944" y="55" width="76" height="205"/>
+            <rect x="1016" y="150" width="120" height="110"/>
+            <rect x="1132" y="80" width="66" height="180"/>
+            <rect x="1194" y="130" width="104" height="130"/>
+            <rect x="1294" y="35" width="72" height="225"/>
+            <rect x="1362" y="120" width="78" height="140"/>
+          </g>
+        </defs>
+        <use href="#rv-towers" fill="url(#rv-tower)"/>
+        <use href="#rv-towers" fill="url(#rv-windows)"/>
+        <g fill="#8FA6FF" fill-opacity="0.55">
+          <rect x="270" y="149" width="4" height="6"/>
+          <rect x="298" y="167" width="4" height="6"/>
+          <rect x="452" y="77" width="4" height="6"/>
+          <rect x="984" y="113" width="4" height="6"/>
+          <rect x="1320" y="59" width="4" height="6"/>
+          <rect x="1334" y="131" width="4" height="6"/>
+        </g>
+        <rect x="802" y="95" width="4" height="6" fill="#5DB83A"/>
+      </svg>
+      <div class="reviews__leak" data-reviews-leak></div>
+      <div class="reviews__vignette"></div>
+    </div>
+
+    <div class="reviews__frame">
+      <h2 id="reviews-title" class="reviews__title" data-reviews-title>Ask the people with clean windows.</h2>
+      <ul class="reviews__list" role="list">
+        <li class="review" data-review>
+          <blockquote class="review__quote"><p>I am so pleased with how clean my windows are! Would definitely get Shine Ops (Jaxon) back again! Very fast procedure!</p></blockquote>
+          <p class="review__credit"><span class="review__rule" aria-hidden="true"></span><cite class="review__name">Karen Moore</cite><span class="review__dot" aria-hidden="true"></span><span class="review__source"><span class="sr-only">, </span>Google review</span></p>
+        </li>
+        <li class="review review--long" data-review>
+          <blockquote class="review__quote"><p>Jaxon and his crew are a great group of positive energetic young men who take pride in their work and will go the extra mile to get the job done. My windows look all sparkly clean, and they put all my screens back on for the summer too.</p></blockquote>
+          <p class="review__credit"><span class="review__rule" aria-hidden="true"></span><cite class="review__name">Dorothy Stensrud</cite><span class="review__dot" aria-hidden="true"></span><span class="review__source"><span class="sr-only">, </span>Google review</span></p>
+        </li>
+        <li class="review review--short" data-review>
+          <blockquote class="review__quote"><p>Quality window washing job at a reasonable price.</p></blockquote>
+          <p class="review__credit"><span class="review__rule" aria-hidden="true"></span><cite class="review__name">Bruce Sloychuk</cite><span class="review__dot" aria-hidden="true"></span><span class="review__source"><span class="sr-only">, </span>Google review</span></p>
+        </li>
+      </ul>
+      <p class="reviews__more" data-reviews-more><a class="btn btn--secondary" data-google-reviews hidden>Read all reviews on Google</a></p>
+    </div>
+
+    <div class="reviews__flare" aria-hidden="true" data-reviews-flare>
+      <span class="reviews__flare-glow"></span>
+      <span class="reviews__flare-streak"></span>
+      <span class="reviews__flare-sparkle"></span>
+    </div>
+    <div class="reviews__bar reviews__bar--top" aria-hidden="true" data-reviews-bar></div>
+    <div class="reviews__bar reviews__bar--bottom" aria-hidden="true" data-reviews-bar><span class="reviews__progress" data-reviews-progress></span></div>
+    <div class="reviews__grain" aria-hidden="true"></div>
+  </div>
 </section>

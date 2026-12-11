@@ -1,1 +1,330 @@
-/* Reviews sequence (index.html#reviews), stamped from tools/partials/reviews.html */
+/* Reviews sequence (index.html#reviews), stamped from tools/partials/reviews.html.
+   Base layout: the quotes as stacked cards over a still night sky (reduced motion, or no GSAP).
+   reviews.js adds .is-cinema for the pinned, scroll-scrubbed film, and .is-live while it is on screen. */
+
+.reviews {
+  --letterbox: #02050C;
+  --bar: clamp(4.5rem, 11svh, 7.5rem);
+  position: relative;
+  isolation: isolate;
+  background: var(--letterbox);
+  color: var(--frost);
+}
+.reviews__stage {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--section-y);
+}
+
+/* ---------- Night scene ---------- */
+.reviews__scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transform-origin: 50% 58%;
+}
+.reviews__scene > * { position: absolute; inset: 0; }
+.reviews__sky {
+  background:
+    radial-gradient(90% 55% at 50% 110%, rgba(22, 54, 160, 0.5), transparent 70%),
+    linear-gradient(180deg, #02050D 0%, #050C1E 45%, #0A1838 100%);
+}
+.reviews__stars { width: 100%; height: 100%; }
+
+/* Two soft aurora curtains, Sparkle Green low and Glint Cyan high, with faint vertical rays. */
+.reviews__aurora { inset: -15% -25% 28%; mix-blend-mode: screen; }
+.reviews__aurora span {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  animation: rv-aurora 19s ease-in-out infinite alternate paused;
+}
+.reviews__aurora span:first-child {
+  rotate: -9deg;
+  background: radial-gradient(55% 30% at 38% 60%, rgba(93, 184, 58, 0.28), rgba(93, 184, 58, 0.07) 55%, transparent 75%);
+}
+.reviews__aurora span:last-child {
+  rotate: 7deg;
+  background: radial-gradient(46% 24% at 64% 46%, rgba(124, 231, 255, 0.2), rgba(124, 231, 255, 0.05) 55%, transparent 75%);
+  animation-duration: 27s;
+  animation-direction: alternate-reverse;
+}
+.reviews__aurora::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* Rays: fractal noise stretched tall, so the streaks come out uneven like a real curtain. */
+  opacity: 0.16;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='300' preserveAspectRatio='none'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.03 0.0015' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.75 0 0 0 0 1 0 0 0 0 0.92 2.2 0 0 0 -1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E") center / 100% 100%;
+  -webkit-mask: radial-gradient(50% 32% at 50% 54%, #000, transparent 75%);
+  mask: radial-gradient(50% 32% at 50% 54%, #000, transparent 75%);
+}
+@keyframes rv-aurora {
+  from { transform: translate3d(-4%, 2%, 0) scaleY(0.9) skewX(-6deg); }
+  to { transform: translate3d(4%, -3%, 0) scaleY(1.12) skewX(6deg); }
+}
+
+.reviews__skyline {
+  inset: auto 0 0;
+  width: 100%;
+  height: clamp(7rem, 26%, 15rem);
+  max-width: none;
+  opacity: 0.85;
+  transform-origin: 50% 100%;
+}
+.reviews__leak {
+  mix-blend-mode: screen;
+  opacity: 0.4;
+  background:
+    radial-gradient(38% 55% at 100% 30%, rgba(124, 231, 255, 0.28), transparent 70%),
+    radial-gradient(30% 45% at 0% 85%, rgba(93, 184, 58, 0.18), transparent 70%);
+}
+.reviews__vignette {
+  background: radial-gradient(120% 90% at 50% 50%, transparent 50%, rgba(2, 5, 12, 0.72) 100%);
+}
+
+/* ---------- Stacked cards (the base layout) ---------- */
+.reviews__frame {
+  position: relative;
+  z-index: 2;
+  width: min(100% - 2 * var(--gutter), 54rem);
+  margin-inline: auto;
+}
+.reviews__title { max-width: 14ch; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.reviews__list { display: grid; gap: clamp(1rem, 2vw, 1.5rem); }
+.review {
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  background: rgba(17, 31, 59, 0.82);
+  border: 1px solid var(--mullion);
+  border-radius: var(--radius-card);
+}
+.review__quote {
+  font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
+  font-weight: 600;
+  font-stretch: 105%;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+.review__quote p { margin: 0; text-wrap: pretty; }
+.review__quote::before {
+  content: "\201C";
+  content: "\201C" / "";
+  display: block;
+  height: 0.4em;
+  margin-bottom: 0.1em;
+  font-family: var(--font-display);
+  font-size: 2.5em;
+  font-weight: 900;
+  font-stretch: 100%;
+  line-height: 0.9;
+  color: var(--sparkle-green);
+}
+.review__words .w { display: inline-block; }
+
+/* Film-credit line: rule, name, sparkle, "Google review". */
+.review__credit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  margin: clamp(1.1rem, 2.5vw, 1.75rem) 0 0;
+  line-height: 1.3;
+}
+.review__rule {
+  width: 2rem;
+  height: 1.5px;
+  background: var(--sparkle-green);
+  transform-origin: left center;
+}
+.review__name {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--frost);
+}
+.review__source {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+.review__source::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--sparkle-green);
+  -webkit-mask: var(--sparkle) center / contain no-repeat;
+  mask: var(--sparkle) center / contain no-repeat;
+}
+
+.reviews__more { margin: clamp(2rem, 4vw, 3rem) 0 0; }
+.reviews__more:has(> [hidden]) { display: none; }
+.reviews__more .btn:not(:hover) { --btn-bg: rgba(2, 5, 12, 0.6); }
+
+/* Film-only layers stay out of the card layout. */
+.reviews__stars,
+.reviews__flare,
+.reviews__bar,
+.reviews__grain { display: none; }
+
+/* ==========================================================================
+   Film: a pinned full-screen stage, scrubbed by scroll (reviews.js sets the length)
+   ========================================================================== */
+.reviews.is-cinema {
+  height: calc(var(--reviews-screens, 5.5) * 100vh);
+  height: calc(var(--reviews-screens, 5.5) * 100svh);
+}
+.is-cinema .reviews__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  padding: 0;
+}
+.is-cinema .reviews__stars,
+.is-cinema .reviews__flare,
+.is-cinema .reviews__bar,
+.is-cinema .reviews__grain { display: block; }
+.is-cinema .reviews__skyline { height: calc(var(--bar) + clamp(4.5rem, 16svh, 10rem)); }
+
+.is-cinema .reviews__frame {
+  position: absolute;
+  inset: var(--bar) 0;
+  width: auto;
+  margin: 0;
+  display: grid;
+  grid-template: "shot" minmax(0, 1fr) "foot" auto / minmax(0, 1fr);
+  padding: clamp(0.75rem, 2.5svh, 1.75rem) var(--gutter);
+}
+.is-cinema .reviews__title {
+  grid-area: shot;
+  place-self: center;
+  max-width: 13ch;
+  margin: 0;
+  font-size: min(clamp(2.25rem, 0.9rem + 5.2vw, 5.75rem), 10svh);
+  text-align: center;
+}
+.is-cinema .reviews__list {
+  grid-area: shot;
+  display: grid;
+  place-self: center;
+  width: min(100%, 62rem);
+}
+.is-cinema .review {
+  --quote-size: min(clamp(2rem, 1.1rem + 3vw, 3.75rem), 6.2svh);
+  grid-area: 1 / 1;
+  align-self: center;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  transform-origin: 30% 50%;
+}
+.is-cinema .review--long { --quote-size: min(clamp(1.625rem, 0.95rem + 2.1vw, 2.75rem), 4.5svh); }
+.is-cinema .review--short { --quote-size: min(clamp(2.4rem, 1rem + 5.6vw, 6.25rem), 10svh); }
+.is-cinema .review__quote {
+  font-size: var(--quote-size);
+  font-stretch: 108%;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+}
+.is-cinema .review--short .review__quote {
+  font-weight: 800;
+  font-stretch: 118%;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+.is-cinema .review__quote::before { font-size: clamp(3rem, 1.6em, 6rem); }
+.is-cinema .review__credit { margin-top: clamp(1rem, 3.5svh, 2.25rem); }
+.is-cinema .reviews__more { grid-area: foot; justify-self: center; margin: 0; }
+
+/* Letterbox bars; the bottom one carries a hairline progress track. */
+.reviews__bar {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 4;
+  height: var(--bar);
+  background: var(--letterbox);
+}
+.reviews__bar--top { top: 0; box-shadow: 0 1px 0 rgba(143, 166, 255, 0.1); }
+.reviews__bar--bottom { bottom: 0; box-shadow: 0 -1px 0 rgba(143, 166, 255, 0.1); }
+.reviews__bar--bottom::before,
+.reviews__progress {
+  content: "";
+  position: absolute;
+  inset-inline: var(--gutter);
+  top: 50%;
+  height: 1px;
+  background: rgba(143, 166, 255, 0.18);
+}
+.reviews__progress {
+  background: var(--sparkle-green);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* The cut between quotes: an anamorphic streak with the logo's sparkle riding it. */
+.reviews__flare {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+.reviews__flare > * { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+.reviews__flare-glow {
+  width: min(95vw, 72rem);
+  height: 34svh;
+  background: radial-gradient(closest-side, rgba(124, 231, 255, 0.34), rgba(124, 231, 255, 0.08) 55%, transparent);
+}
+.reviews__flare-streak {
+  width: 170vw;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(124, 231, 255, 0.22) 30%, #E9FBFF 50%, rgba(124, 231, 255, 0.22) 70%, transparent);
+}
+.reviews__flare-sparkle {
+  width: clamp(3.5rem, 9vw, 7.5rem);
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, #fff 0 14%, var(--sparkle-green) 42%);
+  -webkit-mask: var(--sparkle) center / contain no-repeat;
+  mask: var(--sparkle) center / contain no-repeat;
+}
+
+/* The scene's own grain, a little heavier than the site's and moving like film stock. */
+.reviews__grain {
+  position: absolute;
+  inset: -3rem;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 200px 200px;
+  animation: rv-grain 0.8s steps(1) infinite paused;
+}
+@keyframes rv-grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-2rem, 1rem); }
+  40% { transform: translate(1.5rem, -2rem); }
+  60% { transform: translate(-1rem, 2rem); }
+  80% { transform: translate(2rem, 0.5rem); }
+}
+
+.reviews.is-live .reviews__aurora span,
+.reviews.is-live .reviews__grain { animation-play-state: running; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews__aurora span,
+  .reviews__grain { animation: none; }
+}
