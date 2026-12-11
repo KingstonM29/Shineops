@@ -1,1 +1,213 @@
-/* contact.html */
+/* contact.html: quote request form and the aurora panel */
+
+.contact-hero {
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  background: radial-gradient(80% 70% at 85% 0%, rgba(22, 54, 160, 0.55), transparent 65%), var(--night-glass);
+}
+.contact-hero .lead a { color: var(--frost); font-weight: 700; white-space: nowrap; }
+
+.contact-section { padding-bottom: var(--section-y); }
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: start;
+}
+.contact-main { display: grid; gap: 1.75rem; }
+.contact-main__title { font-size: var(--fs-h3); }
+
+/* ---------- "Your quote", carried over from the calculator ---------- */
+.quote-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.35rem 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03) 40%),
+    rgba(17, 31, 59, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 30px 60px -40px rgba(0, 0, 0, 0.8);
+}
+.quote-card p { margin: 0; }
+.quote-card__label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sky-tint);
+}
+.quote-card__summary {
+  grid-column: 1;
+  font-family: var(--font-mono);
+  font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.375rem);
+  font-weight: 700;
+  color: #fff;
+}
+.quote-card__summary span { white-space: nowrap; }
+.quote-card__summary span:last-child { color: var(--sparkle-green); }
+.quote-card__change { grid-column: 2; grid-row: 1 / span 2; white-space: nowrap; }
+
+/* ---------- Form ---------- */
+.quote-form { display: grid; gap: 1.75rem; }
+.quote-form__intro { margin: 0; font-size: var(--fs-small); color: var(--steel); }
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1.25rem;
+  align-items: start;
+}
+.form-grid__wide { grid-column: 1 / -1; }
+.quote-form .field { scroll-margin-top: calc(var(--header-h) + 1.5rem); }
+.choice { margin: 0; padding: 0; border: 0; min-width: 0; }
+.choice legend { margin-bottom: 0.5rem; padding: 0; }
+.choice .segmented { display: grid; width: 100%; }
+.choice .segmented label { padding-inline: 0.6rem; }
+.choice:has([aria-invalid="true"]) .segmented { border-color: var(--error); }
+
+/* Honeypot: off screen and out of the accessibility tree. People never see it; bots fill it in. */
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+.form-errors {
+  padding: 1.25rem 1.5rem;
+  border: 1.5px solid var(--error);
+  border-radius: 16px;
+  background: rgba(255, 90, 95, 0.08);
+}
+.form-errors:empty { display: none; }
+.form-errors p { margin: 0 0 0.5rem; font-weight: 700; }
+.form-errors ul { display: grid; gap: 0.3rem; padding-left: 1.2rem; }
+.form-errors a { color: var(--frost); }
+
+.quote-form__submit { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.quote-form__promise { margin: 0; font-size: var(--fs-small); color: var(--steel); }
+
+/* Sending: the button stays focusable (aria-disabled) and its sparkle spins. */
+.btn[aria-disabled="true"] { cursor: progress; transform: none; box-shadow: none; --btn-bg: var(--sparkle-green-bright); }
+.quote-form[aria-busy="true"] .btn::after { transform: scale(1); animation: spin-sparkle 0.9s linear infinite; }
+@keyframes spin-sparkle { to { transform: scale(1) rotate(360deg); } }
+
+.form-result--error {
+  padding: 1rem 1.25rem;
+  border: 1.5px solid var(--error);
+  border-radius: 16px;
+  background: rgba(255, 90, 95, 0.08);
+}
+.form-result--error p { margin: 0; }
+.form-result--error a { color: var(--frost); font-weight: 700; }
+
+.form-result--done {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  padding: clamp(1.75rem, 5vw, 3.5rem);
+  border: 1px solid var(--sparkle-green);
+  border-radius: 24px;
+  background: var(--deep-pane);
+}
+/* Focus lands here by script so screen readers read the outcome; it is not a control, so no ring. */
+.form-result--done:focus { outline: none; }
+.form-result--done .sparkle { width: 3rem; height: 3rem; }
+.form-result--done h2 { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.25rem); }
+.form-result--done p { margin: 0; max-width: 34em; font-size: var(--fs-lead); }
+.form-result--done a { font-weight: 700; overflow-wrap: anywhere; }
+
+/* ---------- Aurora panel ---------- */
+.aurora {
+  position: sticky;
+  top: calc(var(--header-h) + 1.5rem);
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: 28px;
+  background: var(--shine-blue);
+  box-shadow: 0 50px 100px -50px rgba(0, 0, 0, 0.9);
+}
+.aurora__photo {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 0.75rem;
+  max-width: 38.75rem; /* 2x the photo's 310px width; raise it when a larger photo replaces this one */
+}
+.aurora__photo::before {
+  /* the northern lights bleeding out behind the frame */
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -6% -4% 14%;
+  background:
+    radial-gradient(55% 60% at 40% 35%, rgba(93, 184, 58, 0.95), transparent 70%),
+    radial-gradient(40% 55% at 80% 60%, rgba(143, 166, 255, 0.55), transparent 70%);
+  filter: blur(30px);
+  opacity: 0.8;
+  animation: aurora-breathe 9s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.aurora__frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 18px;
+  background: var(--night-glass);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.85);
+}
+.aurora__frame img {
+  width: 100%;
+  transform-origin: 62% 45%;
+  animation: ken-burns 28s ease-in-out infinite alternate;
+}
+.aurora__frame::after {
+  /* dark vignette */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(120% 100% at 50% 42%, transparent 48%, rgba(10, 20, 40, 0.8) 100%),
+    linear-gradient(180deg, rgba(10, 20, 40, 0.2), transparent 30%, transparent 70%, rgba(10, 20, 40, 0.45));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+.aurora__photo figcaption { font-size: var(--fs-small); color: var(--muted); }
+.aurora__title { font-size: var(--fs-h3); font-weight: 800; font-stretch: 112%; line-height: 1.15; }
+.aurora__list { list-style: none; display: grid; gap: 1.1rem; }
+.aurora__list li { display: grid; gap: 0.15rem; }
+.aurora__key {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.aurora__list a { font-size: 1.125rem; font-weight: 700; overflow-wrap: anywhere; }
+
+@keyframes ken-burns {
+  from { transform: scale(1.06) translate(1.5%, 1%); }
+  to { transform: scale(1.2) translate(-2.5%, -1.5%); }
+}
+@keyframes aurora-breathe {
+  from { opacity: 0.55; transform: scale(0.96); }
+  to { opacity: 0.95; transform: scale(1.04); }
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 960px) {
+  .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .aurora { position: static; }
+}
+@media (max-width: 600px) {
+  .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .quote-card { grid-template-columns: minmax(0, 1fr); }
+  .quote-card__change { grid-column: 1; grid-row: auto; }
+  .quote-form__submit .btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora__frame img, .aurora__photo::before, .quote-form[aria-busy="true"] .btn::after { animation: none; }
+}
+.reduced-motion .aurora__frame img,
+.reduced-motion .aurora__photo::before { animation: none; }

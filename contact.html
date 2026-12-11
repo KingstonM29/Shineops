@@ -31,10 +31,9 @@
     <nav class="site-nav" aria-label="Main">
       <ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="how-we-wash.html">How we wash</a></li>
-        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About me</a></li>
+        <li><a href="services.html">Our services</a></li>
         <li><a href="pricing.html">Pricing</a></li>
-        <li><a href="about.html">About</a></li>
         <li><a href="contact.html" aria-current="page">Contact</a></li>
       </ul>
     </nav>
@@ -50,11 +49,10 @@
   <nav aria-label="Mobile">
     <ul>
       <li><a href="index.html"><span class="num" aria-hidden="true">01</span>Home</a></li>
-      <li><a href="how-we-wash.html"><span class="num" aria-hidden="true">02</span>How we wash</a></li>
-      <li><a href="services.html"><span class="num" aria-hidden="true">03</span>Services</a></li>
+      <li><a href="about.html"><span class="num" aria-hidden="true">02</span>About me</a></li>
+      <li><a href="services.html"><span class="num" aria-hidden="true">03</span>Our services</a></li>
       <li><a href="pricing.html"><span class="num" aria-hidden="true">04</span>Pricing</a></li>
-      <li><a href="about.html"><span class="num" aria-hidden="true">05</span>About</a></li>
-      <li><a href="contact.html" aria-current="page"><span class="num" aria-hidden="true">06</span>Contact</a></li>
+      <li><a href="contact.html" aria-current="page"><span class="num" aria-hidden="true">05</span>Contact</a></li>
     </ul>
   </nav>
   <a class="btn btn--primary btn--large" href="pricing.html">Get a quote <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -66,6 +64,149 @@
 <!-- /partial:header -->
 
 <main id="main" tabindex="-1">
+  <section class="page-hero contact-hero" aria-labelledby="contact-title">
+    <div class="container">
+      <h1 id="contact-title" data-split>Tell us about<br>the windows.</h1>
+      <p class="lead" data-reveal data-reveal-delay="0.15">Send the form and we reply within one business day. In a hurry? Call <a href="tel:+17809645427">(780) 964-5427</a>.</p>
+    </div>
+  </section>
+
+  <section class="contact-section" aria-labelledby="form-title">
+    <div class="container contact-grid">
+      <div class="contact-main">
+        <h2 id="form-title" class="contact-main__title">Get your quote</h2>
+
+        <div class="quote-card" data-quote hidden>
+          <p class="quote-card__label">Your quote</p>
+          <p class="quote-card__summary" data-quote-summary></p>
+          <a class="link-arrow quote-card__change" href="pricing.html" data-quote-change>Change it</a>
+        </div>
+
+        <form class="quote-form" novalidate data-form>
+          <p class="quote-form__intro">Everything is required unless it says optional.</p>
+          <div class="form-errors" role="alert" data-error-summary></div>
+
+          <div class="hp" aria-hidden="true">
+            <label for="f-honey">Leave this empty</label>
+            <input id="f-honey" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-name">Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-error">
+              <p class="field-error" id="f-name-error" data-error-for="name"></p>
+            </div>
+            <div class="field">
+              <label for="f-business">Business name <span class="optional">(optional)</span></label>
+              <input id="f-business" name="business" type="text" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" spellcheck="false" required aria-describedby="f-email-error">
+              <p class="field-error" id="f-email-error" data-error-for="email"></p>
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone <span class="optional" data-phone-optional>(optional)</span></label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="f-phone-hint f-phone-error">
+              <p class="field-hint" id="f-phone-hint">Needed if you'd like a call or a text.</p>
+              <p class="field-error" id="f-phone-error" data-error-for="phone"></p>
+            </div>
+            <div class="field">
+              <label for="f-property">Property type</label>
+              <select id="f-property" name="property" required aria-describedby="f-property-error">
+                <option value="">Pick one</option>
+                <option>Storefront / retail</option>
+                <option>Office / commercial</option>
+                <option>Restaurant</option>
+                <option>Home</option>
+                <option>Other</option>
+              </select>
+              <p class="field-error" id="f-property-error" data-error-for="property"></p>
+            </div>
+            <div class="field">
+              <label for="f-service">Service</label>
+              <select id="f-service" name="service" required aria-describedby="f-service-error">
+                <option value="">Pick one</option>
+                <option>Storefront maintenance plan</option>
+                <option>Office and low-rise commercial</option>
+                <option>Residential</option>
+                <option>Post-construction clean-up</option>
+                <option>Screens, tracks and frames</option>
+                <option>Eavestrough cleaning</option>
+                <option>Not sure yet</option>
+              </select>
+              <p class="field-error" id="f-service-error" data-error-for="service"></p>
+            </div>
+            <div class="field">
+              <label for="f-windows">Number of windows <span class="optional">(optional)</span></label>
+              <input id="f-windows" name="windows" type="text" inputmode="numeric" autocomplete="off" aria-describedby="f-windows-hint f-windows-error">
+              <p class="field-hint" id="f-windows-hint">A rough count is fine.</p>
+              <p class="field-error" id="f-windows-error" data-error-for="windows"></p>
+            </div>
+            <fieldset class="field choice">
+              <legend>Which sides?</legend>
+              <div class="segmented">
+                <input type="radio" id="f-sides-outside" name="sides" value="outside" required aria-describedby="f-sides-error"><label for="f-sides-outside">Outside</label>
+                <input type="radio" id="f-sides-inside" name="sides" value="inside" aria-describedby="f-sides-error"><label for="f-sides-inside">Inside</label>
+                <input type="radio" id="f-sides-both" name="sides" value="both" aria-describedby="f-sides-error"><label for="f-sides-both">Both</label>
+              </div>
+              <p class="field-error" id="f-sides-error" data-error-for="sides"></p>
+            </fieldset>
+            <fieldset class="field choice form-grid__wide">
+              <legend>Best way to reach you?</legend>
+              <div class="segmented">
+                <input type="radio" id="f-contact-email" name="contact" value="email" checked required aria-describedby="f-contact-error"><label for="f-contact-email">Email</label>
+                <input type="radio" id="f-contact-phone" name="contact" value="phone" aria-describedby="f-contact-error"><label for="f-contact-phone">Phone call</label>
+                <input type="radio" id="f-contact-text" name="contact" value="text" aria-describedby="f-contact-error"><label for="f-contact-text">Text</label>
+              </div>
+              <p class="field-error" id="f-contact-error" data-error-for="contact"></p>
+            </fieldset>
+            <div class="field form-grid__wide">
+              <label for="f-message">Anything else? <span class="optional">(optional)</span></label>
+              <textarea id="f-message" name="message" rows="5" aria-describedby="f-message-hint"></textarea>
+              <p class="field-hint" id="f-message-hint">Storeys, access, parking, the one window nobody can reach.</p>
+            </div>
+          </div>
+
+          <div class="form-result form-result--error" role="alert" data-result="error" hidden>
+            <p><strong>That didn't go through.</strong> Your details are still here. Try again, or <a href="mailto:shineopswindows@gmail.com" data-mailto>send it by email instead</a>. You can also call <a href="tel:+17809645427">(780) 964-5427</a>.</p>
+          </div>
+
+          <div class="quote-form__submit">
+            <button class="btn btn--primary btn--large" type="submit" data-submit>Send my request <span class="arrow" aria-hidden="true">&rarr;</span></button>
+            <p class="quote-form__promise">We reply within one business day.</p>
+          </div>
+        </form>
+
+        <div class="form-result form-result--done" data-result="sent" tabindex="-1" hidden>
+          <span class="sparkle" aria-hidden="true"></span>
+          <h2>Sent. Thanks.</h2>
+          <p data-sent-detail>We reply within one business day.</p>
+        </div>
+        <div class="form-result form-result--done" data-result="mailto" tabindex="-1" hidden>
+          <span class="sparkle" aria-hidden="true"></span>
+          <h2>Over to your email app.</h2>
+          <p>We opened an email to us with your request filled in. Hit send there and it reaches us. Nothing opened? Email <a href="mailto:shineopswindows@gmail.com" data-mailto>shineopswindows@gmail.com</a> or call <a href="tel:+17809645427">(780) 964-5427</a>.</p>
+        </div>
+      </div>
+
+      <aside class="aurora theme-blue" aria-labelledby="aurora-title">
+        <figure class="aurora__photo">
+          <div class="aurora__frame">
+            <img src="assets/img/edmonton-aurora.png" width="310" height="163" alt="Downtown Edmonton's skyline lit up at night under green northern lights.">
+          </div>
+          <figcaption>Edmonton under the northern lights. Home turf.</figcaption>
+        </figure>
+        <h2 id="aurora-title" class="aurora__title">Rather talk?</h2>
+        <ul class="aurora__list" role="list">
+          <li><span class="aurora__key">Phone</span><a href="tel:+17809645427">(780) 964-5427</a></li>
+          <li><span class="aurora__key">Email</span><a href="mailto:shineopswindows@gmail.com">shineopswindows@gmail.com</a></li>
+          <li><span class="aurora__key">Reply</span><span>We reply within one business day.</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
 </main>
 
 <!-- partial:footer -->
@@ -80,10 +221,9 @@
         <h2>Site</h2>
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="how-we-wash.html">How we wash</a></li>
-          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About me</a></li>
+          <li><a href="services.html">Our services</a></li>
           <li><a href="pricing.html">Pricing</a></li>
-          <li><a href="about.html">About</a></li>
           <li><a href="index.html#reviews">Reviews</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -105,6 +245,8 @@
       <p>&copy; <span data-year>2026</span> ShineOps Window Cleaning. Edmonton, Alberta.</p>
       <p>Streak-free or we come back. Free.</p>
     </div>
+    <!-- FlowKM's URL goes in data-href; site.js turns the credit into a link once it is set. -->
+    <p class="powered-by" data-powered-by data-href="">Powered by FlowKM</p>
   </div>
 </footer>
 <!-- /partial:footer -->
