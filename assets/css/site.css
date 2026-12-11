@@ -642,6 +642,8 @@ h4, .h4 { font-size: var(--fs-h4); font-weight: 700; line-height: 1.3; }
 .site-footer a { color: var(--frost); text-decoration: none; }
 .site-footer a:hover { color: var(--sparkle-green); text-decoration: underline; }
 .footer-areas { color: var(--steel); }
+.powered-by { margin: 1.25rem 0 0; font-size: 0.75rem; color: var(--steel); }
+.powered-by a { color: var(--steel); }
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;

@@ -31,6 +31,7 @@ initReveals();
 initCounters();
 initParallax();
 document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+linkPoweredBy();
 if (hasGsap) document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
 function initHeader() {
@@ -168,4 +169,16 @@ function initParallax() {
       scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true },
     });
   });
+}
+
+// The footer credit is plain text until its URL is set in tools/partials/footer.html.
+function linkPoweredBy() {
+  const credit = document.querySelector('[data-powered-by]');
+  const href = credit?.dataset.href;
+  if (!href) return;
+  const link = document.createElement('a');
+  link.href = href;
+  link.rel = 'noopener';
+  link.textContent = credit.textContent;
+  credit.replaceChildren(link);
 }
