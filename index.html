@@ -33,10 +33,9 @@
     <nav class="site-nav" aria-label="Main">
       <ul>
         <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="how-we-wash.html">How we wash</a></li>
-        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About me</a></li>
+        <li><a href="services.html">Our services</a></li>
         <li><a href="pricing.html">Pricing</a></li>
-        <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
@@ -52,11 +51,10 @@
   <nav aria-label="Mobile">
     <ul>
       <li><a href="index.html" aria-current="page"><span class="num" aria-hidden="true">01</span>Home</a></li>
-      <li><a href="how-we-wash.html"><span class="num" aria-hidden="true">02</span>How we wash</a></li>
-      <li><a href="services.html"><span class="num" aria-hidden="true">03</span>Services</a></li>
+      <li><a href="about.html"><span class="num" aria-hidden="true">02</span>About me</a></li>
+      <li><a href="services.html"><span class="num" aria-hidden="true">03</span>Our services</a></li>
       <li><a href="pricing.html"><span class="num" aria-hidden="true">04</span>Pricing</a></li>
-      <li><a href="about.html"><span class="num" aria-hidden="true">05</span>About</a></li>
-      <li><a href="contact.html"><span class="num" aria-hidden="true">06</span>Contact</a></li>
+      <li><a href="contact.html"><span class="num" aria-hidden="true">05</span>Contact</a></li>
     </ul>
   </nav>
   <a class="btn btn--primary btn--large" href="pricing.html">Get a quote <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -68,11 +66,285 @@
 <!-- /partial:header -->
 
 <main id="main" tabindex="-1">
+  <section class="hero" data-hero data-state="dirty" aria-labelledby="hero-title">
+    <canvas class="hero__glass" data-hero-canvas role="img" aria-label="A dirty storefront window being scrubbed with a water-fed brush, then rinsed spot-free with pure water."></canvas>
+    <div class="hero__sheen" aria-hidden="true"></div>
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="container hero__content">
+      <h1 id="hero-title" class="hero__title">
+        <span class="ln"><span class="ln-in" data-text="Glass you">Glass you</span></span>
+        <span class="ln"><span class="ln-in" data-text="forget is">forget is</span></span>
+        <span class="ln"><span class="ln-in" data-text="there.">there.</span></span>
+      </h1>
+      <p class="lead hero__lead" data-hero-in>ShineOps by Jaxon Fuller is an Edmonton-run window cleaning company. We scrub with pure water from the ground and rinse every pane spot-free, for storefronts, offices and homes across the capital region.</p>
+      <div class="hero__actions" data-hero-in>
+        <a class="btn btn--primary btn--large" href="pricing.html">Get a quote <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn--secondary btn--large" href="services.html#wash-system">How we wash</a>
+      </div>
+    </div>
+    <div class="hero__hint" data-hero-hint data-mode="status">
+      <span class="sparkle" aria-hidden="true"></span>
+      <span class="hero__hint-text" data-hero-hint-text></span>
+      <button class="hero__finish" type="button" data-hero-finish hidden>Finish it for me</button>
+    </div>
+    <p class="hero__areas" data-hero-in><span class="sr-only">Serving </span>Edmonton &middot; St. Albert &middot; Sherwood Park &middot; Spruce Grove &middot; Stony Plain &middot; Leduc &middot; Fort Saskatchewan &middot; Beaumont</p>
+  </section>
+
+  <div class="marquee" aria-label="What we clean">
+    <div class="marquee__track">
+      <div class="marquee__group">
+        <span class="marquee__item">Storefronts <span class="sparkle" aria-hidden="true"></span></span>
+        <span class="marquee__item">Offices <span class="sparkle" aria-hidden="true"></span></span>
+        <span class="marquee__item">Restaurants <span class="sparkle" aria-hidden="true"></span></span>
+        <span class="marquee__item">Homes <span class="sparkle" aria-hidden="true"></span></span>
+        <span class="marquee__item">Post-construction <span class="sparkle" aria-hidden="true"></span></span>
+        <span class="marquee__item">Screens &amp; tracks <span class="sparkle" aria-hidden="true"></span></span>
+        <span class="marquee__item">Eavestroughs <span class="sparkle" aria-hidden="true"></span></span>
+      </div>
+      <div class="marquee__group" aria-hidden="true">
+        <span class="marquee__item">Storefronts <span class="sparkle"></span></span>
+        <span class="marquee__item">Offices <span class="sparkle"></span></span>
+        <span class="marquee__item">Restaurants <span class="sparkle"></span></span>
+        <span class="marquee__item">Homes <span class="sparkle"></span></span>
+        <span class="marquee__item">Post-construction <span class="sparkle"></span></span>
+        <span class="marquee__item">Screens &amp; tracks <span class="sparkle"></span></span>
+        <span class="marquee__item">Eavestroughs <span class="sparkle"></span></span>
+      </div>
+    </div>
+  </div>
+
+  <section class="section theme-light intro" aria-labelledby="intro-title">
+    <div class="container intro__grid">
+      <div class="intro__copy">
+        <h2 id="intro-title" data-split>Local crew.<br>Local glass.</h2>
+        <p class="lead" data-reveal>ShineOps is run out of Edmonton by Jaxon Fuller. Spring melt, summer dust, construction everywhere, road salt all winter: we know what's on your windows, because it's on ours too.</p>
+        <a class="link-arrow" href="about.html" data-reveal>See where we work</a>
+      </div>
+      <div class="intro__areas">
+        <h3 class="intro__areas-title" data-reveal>We cover eight communities</h3>
+        <ul class="area-chips" role="list" data-stagger>
+          <li>Edmonton</li>
+          <li>St. Albert</li>
+          <li>Sherwood Park</li>
+          <li>Spruce Grove</li>
+          <li>Stony Plain</li>
+          <li>Leduc</li>
+          <li>Fort Saskatchewan</li>
+          <li>Beaumont</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section services-teaser" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="services-title" data-split>Every pane.<br>Inside and out.</h2>
+        <p class="lead muted" data-reveal>Storefronts before you open. Offices between meetings. Homes on your schedule.</p>
+      </div>
+      <ul class="service-grid" role="list" data-stagger>
+        <li class="card service-card">
+          <span class="service-card__num mono">01</span>
+          <h3>Storefront plans</h3>
+          <p class="muted">Weekly, every two weeks or monthly. Same crew, before you open.</p>
+        </li>
+        <li class="card service-card">
+          <span class="service-card__num mono">02</span>
+          <h3>Offices &amp; low-rise</h3>
+          <p class="muted">Upper floors cleaned from the ground with water-fed poles.</p>
+        </li>
+        <li class="card service-card">
+          <span class="service-card__num mono">03</span>
+          <h3>Homes</h3>
+          <p class="muted">Outside, inside or both. Frames and sills too.</p>
+        </li>
+        <li class="card service-card">
+          <span class="service-card__num mono">04</span>
+          <h3>Post-construction</h3>
+          <p class="muted">Dust, stickers and construction grime off new glass before move-in.</p>
+        </li>
+        <li class="card service-card">
+          <span class="service-card__num mono">05</span>
+          <h3>Screens, tracks &amp; frames</h3>
+          <p class="muted">The parts that hold the grit. Brushed, wiped and put back.</p>
+        </li>
+        <li class="card service-card">
+          <span class="service-card__num mono">06</span>
+          <h3>Eavestroughs</h3>
+          <p class="muted">Leaves and muck out, so spring melt goes where it should.</p>
+        </li>
+      </ul>
+      <p class="services-teaser__more" data-reveal><a class="btn btn--secondary" href="services.html">All services <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+    </div>
+  </section>
+
+  <section class="section compare-section" aria-labelledby="compare-title">
+    <div class="container compare-layout">
+      <div class="compare-copy">
+        <h2 id="compare-title" data-split>Drag the line.</h2>
+        <p class="lead muted" data-reveal>Left is a pane after an Edmonton spring: dust, hard-water spots, fingerprints. Right is the same pane after a pure-water rinse. No soap, no film, nothing left to dry into spots.</p>
+      </div>
+      <div class="compare" data-compare data-reveal>
+        <div class="compare__frame">
+          <canvas class="compare__glass" aria-hidden="true"></canvas>
+          <div class="compare__divider" aria-hidden="true"><span class="compare__knob"><span class="sparkle"></span></span></div>
+          <span class="compare__tag compare__tag--before mono" aria-hidden="true">Before</span>
+          <span class="compare__tag compare__tag--after mono" aria-hidden="true">After</span>
+          <label class="sr-only" for="compare-range">Compare dirty and clean glass</label>
+          <input class="compare__range" id="compare-range" type="range" min="0" max="100" step="1" value="50">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section theme-blue steps" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="steps-title" data-split>Quote it. Book it.<br>Forget it.</h2>
+      </div>
+      <ol class="steps__list" role="list" data-steps>
+        <li class="steps__item" data-step>
+          <span class="steps__num" aria-hidden="true">01</span>
+          <h3>Get your number</h3>
+          <p>Count your windows, pick outside, inside or both. The price shows up as you go.</p>
+        </li>
+        <li class="steps__item" data-step>
+          <span class="steps__num" aria-hidden="true">02</span>
+          <h3>Book a time</h3>
+          <p>Send the form or call. We reply within one business day and set a time that suits you.</p>
+        </li>
+        <li class="steps__item" data-step>
+          <span class="steps__num" aria-hidden="true">03</span>
+          <h3>Forget the glass</h3>
+          <p>We scrub, rinse with pure water and walk away. It dries spot-free on its own.</p>
+        </li>
+      </ol>
+      <p class="steps__more" data-reveal><a class="btn btn--on-blue" href="services.html#wash-system">See the pure-water system <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+    </div>
+  </section>
+
+  <section class="section theme-light promises" aria-labelledby="promises-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="promises-title" data-split>Numbers we<br>can stand behind.</h2>
+      </div>
+      <ul class="promise-grid" role="list" data-stagger>
+        <li class="promise">
+          <p class="promise__value mono"><span data-count-to="1">1</span></p>
+          <p class="promise__label">business day to reply</p>
+        </li>
+        <li class="promise">
+          <p class="promise__value mono"><span data-count-to="100">100</span>%</p>
+          <p class="promise__label">streak-free, or we come back free</p>
+        </li>
+        <li class="promise">
+          <p class="promise__value mono"><span data-count-to="8">8</span></p>
+          <p class="promise__label">communities served</p>
+        </li>
+        <li class="promise">
+          <p class="promise__value mono">$<span data-count-to="0" data-count-from="99">0</span></p>
+          <p class="promise__label">in hidden fees</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
 <!-- partial:reviews -->
-<section id="reviews" class="reviews" aria-labelledby="reviews-title">
-  <h2 id="reviews-title">Reviews</h2>
+<section id="reviews" class="reviews" aria-labelledby="reviews-title" data-reviews>
+  <div class="reviews__stage" data-reviews-stage>
+    <div class="reviews__scene" aria-hidden="true" data-reviews-camera>
+      <div class="reviews__sky"></div>
+      <canvas class="reviews__stars" data-reviews-stars></canvas>
+      <div class="reviews__aurora" data-reviews-aurora><span></span><span></span></div>
+      <svg class="reviews__skyline" data-reviews-skyline viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" focusable="false">
+        <defs>
+          <linearGradient id="rv-tower" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0D1D44"/>
+            <stop offset="0.35" stop-color="#060E22"/>
+            <stop offset="1" stop-color="#03070F"/>
+          </linearGradient>
+          <pattern id="rv-windows" width="14" height="18" patternUnits="userSpaceOnUse">
+            <rect x="4" y="5" width="4" height="6" fill="#8FA6FF" fill-opacity="0.13"/>
+          </pattern>
+          <g id="rv-towers">
+            <rect x="0" y="140" width="90" height="120"/>
+            <rect x="86" y="90" width="60" height="170"/>
+            <rect x="142" y="165" width="110" height="95"/>
+            <rect x="248" y="50" width="70" height="210"/>
+            <rect x="314" y="120" width="120" height="140"/>
+            <rect x="430" y="25" width="54" height="235"/>
+            <rect x="480" y="100" width="100" height="160"/>
+            <rect x="576" y="140" width="80" height="120"/>
+            <rect x="652" y="70" width="130" height="190"/>
+            <rect x="778" y="10" width="64" height="250"/>
+            <rect x="838" y="110" width="110" height="150"/>
+            <rect x="944" y="55" width="76" height="205"/>
+            <rect x="1016" y="150" width="120" height="110"/>
+            <rect x="1132" y="80" width="66" height="180"/>
+            <rect x="1194" y="130" width="104" height="130"/>
+            <rect x="1294" y="35" width="72" height="225"/>
+            <rect x="1362" y="120" width="78" height="140"/>
+          </g>
+        </defs>
+        <use href="#rv-towers" fill="url(#rv-tower)"/>
+        <use href="#rv-towers" fill="url(#rv-windows)"/>
+        <g fill="#8FA6FF" fill-opacity="0.55">
+          <rect x="270" y="149" width="4" height="6"/>
+          <rect x="298" y="167" width="4" height="6"/>
+          <rect x="452" y="77" width="4" height="6"/>
+          <rect x="984" y="113" width="4" height="6"/>
+          <rect x="1320" y="59" width="4" height="6"/>
+          <rect x="1334" y="131" width="4" height="6"/>
+        </g>
+        <rect x="802" y="95" width="4" height="6" fill="#5DB83A"/>
+      </svg>
+      <div class="reviews__leak" data-reviews-leak></div>
+      <div class="reviews__vignette"></div>
+    </div>
+
+    <div class="reviews__frame">
+      <div class="reviews__head">
+        <h2 id="reviews-title" class="reviews__title" data-reviews-title>Ask the people with clean windows.</h2>
+      </div>
+      <ul class="reviews__list" role="list">
+        <li class="review" data-review>
+          <blockquote class="review__quote"><p>I am so pleased with how clean my windows are! Would definitely get Shine Ops (Jaxon) back again! Very fast procedure!</p></blockquote>
+          <p class="review__credit"><span class="review__rule" aria-hidden="true"></span><cite class="review__name">Karen Moore</cite><span class="review__dot" aria-hidden="true"></span><span class="review__source"><span class="sr-only">, </span>Google review</span></p>
+        </li>
+        <li class="review review--long" data-review>
+          <blockquote class="review__quote"><p>Jaxon and his crew are a great group of positive energetic young men who take pride in their work and will go the extra mile to get the job done. My windows look all sparkly clean, and they put all my screens back on for the summer too.</p></blockquote>
+          <p class="review__credit"><span class="review__rule" aria-hidden="true"></span><cite class="review__name">Dorothy Stensrud</cite><span class="review__dot" aria-hidden="true"></span><span class="review__source"><span class="sr-only">, </span>Google review</span></p>
+        </li>
+        <li class="review review--short" data-review>
+          <blockquote class="review__quote"><p>Quality window washing job at a reasonable price.</p></blockquote>
+          <p class="review__credit"><span class="review__rule" aria-hidden="true"></span><cite class="review__name">Bruce Sloychuk</cite><span class="review__dot" aria-hidden="true"></span><span class="review__source"><span class="sr-only">, </span>Google review</span></p>
+        </li>
+      </ul>
+      <p class="reviews__more" data-reviews-more><a class="btn btn--secondary" data-google-reviews hidden>Read all reviews on Google</a></p>
+    </div>
+
+    <div class="reviews__flare" aria-hidden="true" data-reviews-flare>
+      <span class="reviews__flare-glow"></span>
+      <span class="reviews__flare-streak"></span>
+      <span class="reviews__flare-sparkle"></span>
+    </div>
+    <div class="reviews__bar reviews__bar--top" aria-hidden="true" data-reviews-bar></div>
+    <div class="reviews__bar reviews__bar--bottom" aria-hidden="true" data-reviews-bar><span class="reviews__progress" data-reviews-progress></span></div>
+    <div class="reviews__grain" aria-hidden="true"></div>
+  </div>
 </section>
 <!-- /partial:reviews -->
+
+  <section class="cta-band theme-blue" aria-labelledby="cta-title">
+    <span class="cta-band__sparkle" aria-hidden="true" data-parallax="0.3"></span>
+    <div class="container">
+      <h2 id="cta-title" data-split>See your price<br>in 30 seconds.</h2>
+      <div class="actions" data-reveal>
+        <a class="btn btn--on-blue btn--large" href="pricing.html">Get a quote <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn--secondary btn--large" href="tel:+17809645427">Call (780) 964-5427</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <!-- partial:footer -->
@@ -87,10 +359,9 @@
         <h2>Site</h2>
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="how-we-wash.html">How we wash</a></li>
-          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About me</a></li>
+          <li><a href="services.html">Our services</a></li>
           <li><a href="pricing.html">Pricing</a></li>
-          <li><a href="about.html">About</a></li>
           <li><a href="index.html#reviews">Reviews</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -112,6 +383,8 @@
       <p>&copy; <span data-year>2026</span> ShineOps Window Cleaning. Edmonton, Alberta.</p>
       <p>Streak-free or we come back. Free.</p>
     </div>
+    <!-- FlowKM's URL goes in data-href; site.js turns the credit into a link once it is set. -->
+    <p class="powered-by" data-powered-by data-href="">Powered by FlowKM</p>
   </div>
 </footer>
 <!-- /partial:footer -->
