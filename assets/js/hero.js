@@ -13,15 +13,17 @@ const MACHINE = {
 
 // Scripted brush work in normalised pane coordinates (0..1).
 // scrub loosens grime, rinse sheets pure water down from the top, travel lifts the brush off the glass.
+// The auto wipe stops at AUTO_REACH of the width and leaves the rest for the visitor.
+const AUTO_REACH = 0.7;
 const AUTO_STROKES = [
   {
     kind: 'scrub',
     duration: 3800,
+    reach: AUTO_REACH,
     points: [[0.03, 0.24], [0.07, 0.88], [0.15, 0.26], [0.2, 0.88], [0.28, 0.26], [0.33, 0.88], [0.41, 0.26], [0.46, 0.88], [0.54, 0.26], [0.58, 0.88], [0.62, 0.4]],
   },
   { kind: 'travel', duration: 700, points: [[0.62, 0.4], [0.3, 0.2], [-0.08, 0.16]] },
-  // reach: columns past 70% of the width stay dirty for the visitor to finish.
-  { kind: 'rinse', duration: 1700, reach: 0.7, points: [[-0.08, 0.16], [0.62, 0.16]] },
+  { kind: 'rinse', duration: 1700, reach: AUTO_REACH, points: [[-0.08, 0.16], [0.62, 0.16]] },
   { kind: 'travel', duration: 900, points: [[0.62, 0.16], [0.76, 0.36], [0.85, 0.5]] },
 ];
 const FINISH_STROKES = [
@@ -149,12 +151,23 @@ export function initHero(root) {
   }
 
   // ---------- Stroke player ----------
+  // A scrub with a reach keeps the whole brush head left of it: narrow screens squeeze the zigzag.
+  function fitReach(stroke) {
+    if (stroke.kind !== 'scrub' || !stroke.reach) return stroke.points;
+    const right = Math.max(...stroke.points.map(([x]) => x));
+    const k = Math.min(1, (stroke.reach - brushWidth() / 2 / w) / right);
+    return stroke.points.map(([x, y]) => [x * k, y]);
+  }
+
   function playStrokes(strokes, onDone) {
-    if (brush && strokes[0].kind === 'travel') {
-      // Travel starts wherever the brush is now.
-      strokes = [{ ...strokes[0], points: [[brush.x / w, brush.y / h], ...strokes[0].points.slice(1)] }, ...strokes.slice(1)];
-    }
-    const queue = strokes.map((s) => ({ ...s, at: strokePath(s.points.map(([x, y]) => [x * w, y * h])) }));
+    // Travel always starts where the brush is, so a squeezed scrub never makes it jump.
+    let last = brush ? [brush.x / w, brush.y / h] : null;
+    const queue = strokes.map((s) => {
+      let points = fitReach(s);
+      if (s.kind === 'travel' && last) points = [last, ...points.slice(1)];
+      last = points.at(-1);
+      return { ...s, at: strokePath(points.map(([x, y]) => [x * w, y * h])) };
+    });
     let index = 0;
     let started = performance.now();
     let prev = null;
