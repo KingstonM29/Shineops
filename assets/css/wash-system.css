@@ -1,0 +1,268 @@
+/* Wash system: the Tucker taken apart on scroll, then the pole at work (tools/partials/wash-system.html).
+   Without the live class (reduced motion, no GSAP, no JS) it reads as a static labelled diagram and lists. */
+
+.ws { position: relative; overflow: clip; background: var(--night-glass); }
+.ws-head { display: grid; gap: 1.25rem; padding-block: var(--section-y) clamp(2.5rem, 5vw, 4rem); }
+.ws-head .lead { margin: 0; }
+.ws-note { margin: 0; max-width: 40rem; font-size: var(--fs-small); color: var(--muted); }
+
+/* ---------- The drawing ---------- */
+.ws-svg { width: 100%; height: auto; }
+.ws-svg .o { stroke: #0A1428; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+.ws-pipe__case, .ws-pipe__water, .ws-pipe__flow { fill: none; stroke-linecap: round; }
+.ws-pipe__case { stroke: #0A1428; stroke-width: 15; }
+.ws-pipe__water { stroke-width: 8; }
+.ws-pipe__flow { stroke: #fff; stroke-width: 2.5; stroke-dasharray: 4 18; opacity: 0.55; }
+.ws-streaks path { stroke: var(--frost); stroke-width: 5; stroke-linecap: round; opacity: 0.7; }
+.ws-balloon circle { fill: var(--night-glass); stroke: var(--sparkle-green); stroke-width: 4; }
+.ws-balloon text { font-family: var(--font-mono); font-size: 17px; font-weight: 700; fill: var(--frost); }
+.ws-balloon.is-active circle { fill: var(--sparkle-green); }
+.ws-balloon.is-active text { fill: var(--night-glass); }
+.ws:not(.is-live) [data-scene] { display: none; }
+
+/* ---------- Cards (stages and wash steps) ---------- */
+.ws-stages, .ws-steps { list-style: none; }
+.ws-card {
+  padding: 1rem 1.15rem 1.1rem;
+  background: var(--deep-pane);
+  border: 1px solid var(--mullion);
+  border-radius: 16px;
+}
+.ws-card h3, .ws-card h4 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.2;
+}
+.ws-num { flex: none; font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 700; font-stretch: 100%; color: var(--sparkle-green); }
+.ws-more { display: grid; grid-template-rows: 1fr; }
+.ws-more > div { min-height: 0; overflow: hidden; }
+.ws-card p { margin: 0.5rem 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--steel); }
+.ws-card .ws-tds {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--frost);
+}
+.ws-tds::before { content: ""; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--water, var(--glint-cyan)); }
+
+/* ---------- Static diagram (reduced motion, no GSAP, no JS) ---------- */
+.ws:not(.is-live) .ws-stage { padding: 0 var(--gutter) var(--section-y); }
+.ws:not(.is-live) .ws-figure {
+  width: min(100%, 44rem);
+  margin-inline: auto;
+  padding: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--mullion);
+  border-radius: var(--radius-card);
+  background: #0C1830;
+}
+.ws:not(.is-live) :is(.ws-sky, .ws-leaders, .ws-cue, .ws-meter) { display: none; }
+.ws:not(.is-live) .ws-stages,
+.ws:not(.is-live) .ws-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1rem;
+  width: min(100%, var(--max));
+  margin: 2.5rem auto 0;
+}
+.ws:not(.is-live) .ws-wash { width: min(100%, var(--max)); margin: clamp(3rem, 6vw, 5rem) auto 0; }
+.ws:not(.is-live) .ws-wash__title { font-size: var(--fs-h3); }
+.ws:not(.is-live) .ws-steps { margin-top: 1.5rem; }
+
+/* ---------- Live: pinned stage, compact layout (phones, tablets, short screens) ---------- */
+.ws.is-live .ws-pin { height: 100vh; height: 100svh; }
+.ws.is-live .ws-stage {
+  --top: 4.25rem;
+  position: relative;
+  display: grid;
+  grid-template: "meter" auto "figure" auto "panel" auto / minmax(0, 1fr);
+  align-content: center;
+  gap: 0.75rem;
+  height: 100%;
+  padding: calc(var(--top) + 0.75rem) var(--gutter) 1rem;
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(143, 166, 255, 0.05) 1px, transparent 1px) 0 0 / 3rem 3rem,
+    linear-gradient(90deg, rgba(143, 166, 255, 0.05) 1px, transparent 1px) 0 0 / 3rem 3rem,
+    var(--night-glass);
+}
+.ws-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #0F2878 0%, var(--shine-blue) 55%, #2346B8 100%);
+}
+.ws.is-live .ws-figure { grid-area: figure; position: relative; z-index: 1; min-height: 0; justify-self: center; width: min(100vw, 100svh - 22rem); }
+.ws.is-live .ws-svg { width: 100%; height: auto; overflow: visible; }
+.ws.is-live .ws-pipe__flow { animation: ws-flow 0.9s linear infinite; }
+.ws.is-live .ws-hose-flow { animation: ws-flow 1.2s linear infinite; }
+@keyframes ws-flow { to { stroke-dashoffset: -22; } }
+
+.ws-leaders { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; display: none; }
+.ws-leaders path { fill: none; stroke: var(--sparkle-green); stroke-width: 2; stroke-linejoin: round; }
+
+.ws-cue, .ws-meter { justify-self: center; z-index: 3; }
+.ws-cue { grid-area: panel; }
+.ws-meter { grid-area: meter; }
+.ws-cue {
+  margin: 0;
+  align-self: center;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--steel);
+}
+.ws-cue::after { content: " \2193"; color: var(--sparkle-green); }
+.ws-meter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.75rem 1.1rem;
+  background: rgba(10, 20, 40, 0.85);
+  border: 1px solid var(--mullion);
+  border-radius: 14px;
+  font-family: var(--font-mono);
+  color: var(--steel);
+  white-space: nowrap;
+}
+.ws-meter__label, .ws-meter__unit { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; }
+.ws-meter__value { font-size: 1.75rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.ws-meter__note { font-size: 0.6875rem; font-weight: 500; color: var(--steel); padding-left: 0.5rem; border-left: 1px solid var(--mullion); }
+
+.ws.is-live .ws-stages, .ws.is-live .ws-wash { grid-area: panel; z-index: 3; display: grid; }
+.ws.is-live .ws-steps { display: grid; }
+.ws.is-live .ws-stages > li, .ws.is-live .ws-steps > li { grid-area: 1 / 1; }
+.ws.is-live .ws-wash__title {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.ws.is-live .ws-card {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.35s, transform 0.5s var(--ease-out), border-color 0.3s;
+}
+.ws.is-live .is-active > .ws-card { opacity: 1; transform: none; border-color: var(--sparkle-green); }
+.ws.is-live .ws-steps .ws-card { background: var(--shine-blue-deep); border-color: rgba(255, 255, 255, 0.22); }
+.ws.is-live .ws-steps .is-active > .ws-card { border-color: #fff; }
+.ws.is-live .ws-steps .ws-card p { color: #D2DBFF; }
+
+/* ---------- Live, landscape compact: drawing left, cards right ---------- */
+@media (min-aspect-ratio: 5/4) {
+  .ws.is-live .ws-stage {
+    grid-template: "figure meter" auto "figure panel" auto / auto minmax(15rem, 38%);
+    align-content: center;
+    column-gap: 1.5rem;
+  }
+  .ws.is-live .ws-figure { width: auto; height: calc(100svh - var(--top) - 2rem); aspect-ratio: 1; }
+  .ws.is-live .ws-svg { height: 100%; }
+  .ws.is-live .ws-stages, .ws.is-live .ws-wash { align-self: start; }
+  .ws.is-live .ws-cue, .ws.is-live .ws-meter { justify-self: start; }
+}
+
+/* Compact layouts show the drawing small, so the stage numbers grow. */
+@media not ((min-width: 1080px) and (min-height: 640px)) {
+  .ws-balloon circle { r: 30px; stroke-width: 5px; }
+  .ws-balloon text { font-size: 27px; }
+}
+
+/* ---------- Live, wide: cards around the drawing, joined by leader lines ---------- */
+@media (min-width: 1080px) and (min-height: 640px) {
+  .ws.is-live .ws-stage { --col: clamp(15rem, 18vw, 18rem); display: block; padding: 0; }
+  .ws.is-live .ws-figure {
+    position: absolute;
+    width: auto;
+    height: auto;
+    aspect-ratio: auto;
+    top: calc(var(--top) + 1rem);
+    bottom: 1rem;
+    left: calc(var(--gutter) + var(--col) + 1.5rem);
+    right: calc(var(--gutter) + var(--col) + 1.5rem);
+  }
+  .ws.is-live .ws-svg { height: 100%; }
+  .ws-leaders { display: block; }
+  .ws.is-live .ws-cue, .ws.is-live .ws-meter { position: absolute; left: 50%; bottom: 1.5rem; translate: -50% 0; }
+  .ws.is-live .ws-stages {
+    position: absolute;
+    inset: calc(var(--top) + 1.25rem) var(--gutter) 1.25rem;
+    grid-template-columns: var(--col) minmax(0, 1fr) var(--col);
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+    pointer-events: none;
+  }
+  .ws.is-live .ws-stages > li { align-self: start; }
+  .ws.is-live .ws-stages > [data-stage="ro"] { grid-area: 1 / 1; }
+  .ws.is-live .ws-stages > [data-stage="filters"] { grid-area: 2 / 1; }
+  .ws.is-live .ws-stages > [data-stage="hose"] { grid-area: 3 / 1; }
+  .ws.is-live .ws-stages > [data-stage="di"] { grid-area: 1 / 3; }
+  .ws.is-live .ws-stages > [data-stage="pole"] { grid-area: 2 / 3; }
+  .ws.is-live .ws-stages > [data-stage="pump"] { grid-area: 3 / 3; }
+  .ws.is-live .ws-stages > li > .ws-card { pointer-events: auto; }
+
+  .ws.is-live .ws-wash {
+    position: absolute;
+    top: calc(var(--top) + 1.25rem);
+    left: var(--gutter);
+    width: var(--col);
+    display: block;
+  }
+  .ws.is-live .ws-wash__title {
+    position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal;
+    margin-bottom: 1rem;
+    font-size: var(--fs-h3);
+    color: #fff;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .ws.is-live[data-beat="wash"] .ws-wash__title { opacity: 1; }
+  .ws.is-live .ws-steps { display: grid; gap: 0.75rem; }
+  .ws.is-live .ws-steps > li { grid-area: auto; }
+
+  /* Earlier cards stay as titles; the active one opens. */
+  .ws.is-live .is-shown > .ws-card { opacity: 1; transform: none; }
+  .ws.is-live .is-shown:not(.is-active) .ws-more { grid-template-rows: 0fr; opacity: 0; }
+  .ws.is-live .ws-more { transition: grid-template-rows 0.45s var(--ease-out), opacity 0.3s; }
+}
+
+/* ---------- Pros and limits ---------- */
+.ws-limits { padding-block: var(--section-y); }
+.ws-limits__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.25rem; list-style: none; }
+.ws-limit h4 { display: flex; align-items: center; gap: 0.75rem; font-size: var(--fs-h4); }
+.ws-limit p { margin: 0.75rem 0 0; color: var(--muted); }
+.ws-limit__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.ws-limit__icon--pro { background: #fff; }
+.ws-limit__icon--pro::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  background: var(--sparkle-green);
+  -webkit-mask: var(--sparkle) center / contain no-repeat;
+  mask: var(--sparkle) center / contain no-repeat;
+}
+.ws-limit__icon--limit { background: var(--warning); color: var(--night-glass); }
+.ws-limit--limit { border-style: dashed; border-color: rgba(255, 176, 32, 0.7); }
+
+@media (max-width: 520px) {
+  .ws.is-live .ws-stage { --top: 4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ws-pipe__flow, .ws-hose-flow { animation: none; }
+}

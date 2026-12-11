@@ -1,1 +1,465 @@
-<!-- The water-fed system: exploded cart, 3-step wash, pros and limits. Filled in by the wash-system work. -->
+<section id="wash-system" class="ws" aria-labelledby="ws-title" data-wash>
+  <div class="container ws-head">
+    <h2 id="ws-title" data-split>Inside<br>the Tucker.</h2>
+    <p class="lead">This is our Tucker water-fed system, taken apart. Keep scrolling and follow the water from the tap to your glass. It goes in as tap water and comes out pure.</p>
+    <p class="ws-note">TDS means total dissolved solids, the minerals that leave spots. The meter numbers here are illustrative. Real readings change from tap to tap.</p>
+  </div>
+
+  <div class="ws-pin" data-wash-pin>
+    <div class="ws-stage" data-wash-stage>
+      <div class="ws-sky" data-sky aria-hidden="true"></div>
+
+      <div class="ws-figure">
+        <svg class="ws-svg" viewBox="50 0 1000 1000" role="img" aria-labelledby="ws-svg-title ws-svg-desc" data-cart-svg>
+          <title id="ws-svg-title">The ShineOps water-fed cart, taken apart</title>
+          <desc id="ws-svg-desc">Cartoon of our two-wheeled cart pulled apart into six numbered stages: a green garden hose, a sediment filter and a clear carbon filter, a reverse osmosis membrane tube, a tall steel DI resin vessel with the ShineOps badge, a pump with a coiled hose, and a telescopic pole with a brush head. Pipes join the stages in order, and the water in them turns from murky brown to clear cyan.</desc>
+          <defs>
+            <path id="ws-sparkle" d="M0 -10C2.2 -2.2 2.2 -2.2 10 0C2.2 2.2 2.2 2.2 0 10C-2.2 2.2 -2.2 2.2 -10 0C-2.2 -2.2 -2.2 -2.2 0 -10Z"/>
+            <radialGradient id="ws-spot">
+              <stop offset="0" stop-color="#1636A0" stop-opacity="0.55"/>
+              <stop offset="1" stop-color="#1636A0" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="ws-sheet-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#7CE7FF" stop-opacity="0"/>
+              <stop offset="0.6" stop-color="#7CE7FF" stop-opacity="0.5"/>
+              <stop offset="1" stop-color="#D4F8FF" stop-opacity="0.9"/>
+            </linearGradient>
+            <pattern id="ws-resin" width="12" height="12" patternUnits="userSpaceOnUse">
+              <circle cx="3" cy="3" r="3.1" fill="#E3A93C"/>
+              <circle cx="9" cy="9" r="3.1" fill="#C98A22"/>
+            </pattern>
+            <clipPath id="ws-glass-clip"><rect x="496" y="231" width="168" height="148"/></clipPath>
+            <clipPath id="ws-grime-clip"><rect x="496" y="231" width="168" height="148" data-grime-clip/></clipPath>
+          </defs>
+
+          <g data-world>
+            <ellipse class="ws-spot" cx="550" cy="500" rx="480" ry="460" fill="url(#ws-spot)" data-spot/>
+            <rect x="-3000" y="900" width="7000" height="2000" fill="#0C1830"/>
+            <path d="M-3000 900H4000" stroke="#24324F" stroke-width="4"/>
+
+            <g class="ws-building" data-scene data-building>
+              <rect class="o" x="430" y="180" width="580" height="722" fill="#DCE3F0"/>
+              <rect x="972" y="186" width="34" height="712" fill="#B9C3D6"/>
+              <rect class="o" x="414" y="148" width="612" height="38" rx="4" fill="#F4F6FA"/>
+              <rect x="420" y="174" width="600" height="8" fill="#C9D2E3"/>
+              <rect class="o" x="422" y="414" width="596" height="16" rx="3" fill="#F4F6FA"/>
+              <rect class="o" x="422" y="650" width="596" height="16" rx="3" fill="#F4F6FA"/>
+
+              <g transform="translate(770 215)">
+                <rect class="o" width="200" height="180" rx="4" fill="#F4F6FA"/>
+                <rect class="o" x="16" y="16" width="168" height="148" fill="#2E4FB8" stroke-width="4"/>
+                <path d="M30 150L104 30H136L62 150Z" fill="#5B79D6" opacity="0.6"/>
+                <rect class="o" x="94" y="16" width="12" height="148" fill="#F4F6FA" stroke-width="4"/>
+                <rect class="o" x="-10" y="178" width="220" height="14" rx="3" fill="#F4F6FA"/>
+              </g>
+              <g transform="translate(480 455)">
+                <rect class="o" width="200" height="180" rx="4" fill="#F4F6FA"/>
+                <rect class="o" x="16" y="16" width="168" height="148" fill="#2E4FB8" stroke-width="4"/>
+                <path d="M30 150L104 30H136L62 150Z" fill="#5B79D6" opacity="0.6"/>
+                <rect class="o" x="94" y="16" width="12" height="148" fill="#F4F6FA" stroke-width="4"/>
+                <rect class="o" x="-10" y="178" width="220" height="14" rx="3" fill="#F4F6FA"/>
+              </g>
+              <g transform="translate(770 455)">
+                <rect class="o" width="200" height="180" rx="4" fill="#F4F6FA"/>
+                <rect class="o" x="16" y="16" width="168" height="148" fill="#5DB83A" stroke-width="4"/>
+                <path d="M30 150L104 30H136L62 150Z" fill="#8FD46C" opacity="0.7"/>
+                <rect class="o" x="94" y="16" width="12" height="148" fill="#F4F6FA" stroke-width="4"/>
+                <rect class="o" x="-10" y="178" width="220" height="14" rx="3" fill="#F4F6FA"/>
+              </g>
+
+              <path class="o" d="M448 672H846L834 708H460Z" fill="#1636A0"/>
+              <path d="M466 690H828" stroke="#3A5BD0" stroke-width="5"/>
+              <rect class="o" x="462" y="712" width="366" height="178" fill="#2E4FB8"/>
+              <path d="M480 876L560 728H590L510 876ZM660 876L720 760H740L680 876Z" fill="#5B79D6" opacity="0.6"/>
+              <path d="M584 712V890M706 712V890" stroke="#0A1428" stroke-width="12"/>
+              <path d="M584 712V890M706 712V890" stroke="#F4F6FA" stroke-width="6"/>
+              <rect class="o" x="866" y="704" width="104" height="196" fill="#24324F"/>
+              <rect class="o" x="882" y="720" width="72" height="118" fill="#2E4FB8" stroke-width="4"/>
+              <rect x="944" y="852" width="14" height="6" rx="3" fill="#E3A93C"/>
+
+              <g class="ws-target">
+                <rect class="o" x="480" y="215" width="200" height="180" rx="4" fill="#F4F6FA"/>
+                <rect class="o" x="496" y="231" width="168" height="148" fill="#2E4FB8" stroke-width="4"/>
+                <path d="M510 365L584 245H616L542 365Z" fill="#5B79D6" opacity="0.6"/>
+                <g clip-path="url(#ws-glass-clip)">
+                  <g clip-path="url(#ws-grime-clip)">
+                    <rect x="496" y="231" width="168" height="148" fill="#8C7B57" opacity="0.8"/>
+                    <ellipse cx="530" cy="262" rx="28" ry="14" fill="#6E5E3F" opacity="0.6"/>
+                    <ellipse cx="612" cy="300" rx="34" ry="18" fill="#6E5E3F" opacity="0.55"/>
+                    <ellipse cx="548" cy="345" rx="30" ry="12" fill="#6E5E3F" opacity="0.6"/>
+                    <ellipse cx="642" cy="356" rx="18" ry="10" fill="#6E5E3F" opacity="0.5"/>
+                    <path d="M512 240q6 40 0 80q-4 30 2 55M590 236q-5 50 3 95M650 250q4 40-2 70" stroke="#5E4F33" stroke-width="4" opacity="0.5" fill="none"/>
+                  </g>
+                  <g data-sheet>
+                    <path d="M496 41H664V206Q652 218 640 208T616 210T592 208T568 212T544 208T520 212T496 208Z" fill="url(#ws-sheet-grad)"/>
+                  </g>
+                  <g data-gleam>
+                    <path d="M420 231h36l-60 148h-36ZM470 231h12l-60 148h-12Z" fill="#fff" opacity="0.6"/>
+                  </g>
+                </g>
+                <rect class="o" x="470" y="393" width="220" height="14" rx="3" fill="#F4F6FA"/>
+                <g fill="#7A6448">
+                  <g data-dirt="top">
+                    <circle cx="500" cy="222" r="4"/><circle cx="528" cy="226" r="3"/><circle cx="561" cy="221" r="5"/>
+                    <ellipse cx="590" cy="223" rx="14" ry="4"/><circle cx="626" cy="225" r="3.5"/><circle cx="664" cy="222" r="4.5"/>
+                  </g>
+                  <g data-dirt="right">
+                    <circle cx="672" cy="252" r="4"/><circle cx="670" cy="290" r="3"/><circle cx="673" cy="322" r="5"/><circle cx="669" cy="360" r="3.5"/>
+                  </g>
+                  <g data-dirt="bottom">
+                    <circle cx="505" cy="386" r="4"/><circle cx="540" cy="389" r="3"/><circle cx="578" cy="386" r="5"/><circle cx="615" cy="388" r="3.5"/><circle cx="650" cy="387" r="4"/>
+                    <circle cx="492" cy="400" r="3"/><ellipse cx="560" cy="401" rx="12" ry="3.5"/><circle cx="640" cy="400" r="3.5"/>
+                  </g>
+                  <g data-dirt="left">
+                    <circle cx="488" cy="256" r="3.5"/><circle cx="487" cy="300" r="5"/><circle cx="489" cy="342" r="3"/><circle cx="486" cy="370" r="4"/>
+                  </g>
+                </g>
+                <g transform="translate(644 254)">
+                  <g data-sparkle>
+                    <use href="#ws-sparkle" transform="scale(2.6)" fill="#5DB83A"/>
+                    <use href="#ws-sparkle" transform="translate(-30 26) scale(0.9)" fill="#fff"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <g class="ws-cart" data-cart>
+              <ellipse cx="520" cy="902" rx="230" ry="12" fill="#050B18" opacity="0.55"/>
+
+              <g class="ws-part" id="ws-part-pole" data-explode="330 -10" data-in="656 782" data-out="672 140" data-anchor="664 440">
+                <rect class="o" x="648" y="118" width="16" height="666" rx="8" fill="#2B3754"/>
+                <rect x="652" y="126" width="4" height="650" rx="2" fill="#51648F"/>
+                <path d="M673 778V140" stroke="#0A1428" stroke-width="10" stroke-linecap="round"/>
+                <path d="M673 778V140" stroke-width="4" stroke-linecap="round" stroke="#7CE7FF" data-wet="stroke"/>
+                <rect class="o" x="643" y="290" width="26" height="18" rx="4" fill="#121827"/>
+                <rect class="o" x="643" y="450" width="26" height="18" rx="4" fill="#121827"/>
+                <rect class="o" x="643" y="610" width="26" height="18" rx="4" fill="#121827"/>
+                <rect class="o" x="634" y="293" width="9" height="12" rx="2" fill="#8FA6FF" stroke-width="3"/>
+                <rect class="o" x="634" y="453" width="9" height="12" rx="2" fill="#8FA6FF" stroke-width="3"/>
+                <rect class="o" x="634" y="613" width="9" height="12" rx="2" fill="#8FA6FF" stroke-width="3"/>
+                <path d="M656 122V90" stroke="#0A1428" stroke-width="16" stroke-linecap="round"/>
+                <path d="M656 122V90" stroke="#121827" stroke-width="8" stroke-linecap="round"/>
+                <path d="M612 66v-12M622 66v-12M632 66v-12M642 66v-12M652 66v-12M662 66v-12M672 66v-12M682 66v-12M692 66v-12M702 66v-12" stroke="#E9EEF6" stroke-width="4" stroke-linecap="round"/>
+                <rect class="o" x="604" y="66" width="104" height="26" rx="9" fill="#1636A0"/>
+                <rect x="612" y="71" width="88" height="5" rx="2.5" fill="#3A5BD0"/>
+                <path d="M630 50l-9-20M630 50v-24M630 50l9-20M682 50l-9-20M682 50v-24M682 50l9-20" stroke="#7CE7FF" stroke-width="3.5" stroke-linecap="round" data-wet="stroke"/>
+                <circle class="o" cx="630" cy="54" r="5" fill="#7CE7FF" stroke-width="3"/>
+                <circle class="o" cx="682" cy="54" r="5" fill="#7CE7FF" stroke-width="3"/>
+              </g>
+
+              <g class="ws-frame">
+                <circle class="o" cx="438" cy="842" r="44" fill="#121827"/>
+                <circle cx="438" cy="842" r="13" fill="#2A3448"/>
+                <path d="M396 850L716 858" stroke="#0A1428" stroke-width="30" stroke-linecap="round"/>
+                <path d="M396 850L716 858" stroke="#222B3F" stroke-width="16" stroke-linecap="round"/>
+                <path d="M640 858L654 886M616 888H706" stroke="#0A1428" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <path d="M640 858L654 886M616 888H706" stroke="#222B3F" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <path d="M480 856V122Q480 92 450 92H396" stroke="#0A1428" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <path d="M480 856V122Q480 92 450 92H396" stroke="#222B3F" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <path d="M474 846V124" stroke="#46587E" stroke-width="4" stroke-linecap="round"/>
+                <rect class="o" x="368" y="80" width="64" height="24" rx="12" fill="#1B2233"/>
+                <path d="M384 85v14M396 85v14M408 85v14M420 85v14" stroke="#39465F" stroke-width="3" stroke-linecap="round"/>
+                <rect class="o" x="436" y="222" width="44" height="14" rx="3" fill="#222B3F"/>
+                <rect class="o" x="436" y="470" width="44" height="14" rx="3" fill="#222B3F"/>
+                <rect class="o" x="480" y="296" width="72" height="14" rx="3" fill="#222B3F"/>
+                <rect class="o" x="480" y="636" width="72" height="14" rx="3" fill="#222B3F"/>
+                <rect class="o" x="480" y="150" width="30" height="12" rx="3" fill="#222B3F"/>
+              </g>
+
+              <g class="ws-part" id="ws-part-ro" data-explode="0 -110" data-in="356 158" data-out="626 158" data-anchor="372 158">
+                <rect class="o" x="384" y="140" width="214" height="36" rx="10" fill="#EEF2F8"/>
+                <rect x="392" y="162" width="198" height="9" rx="4.5" fill="#C3CCDD"/>
+                <rect x="392" y="146" width="198" height="5" rx="2.5" fill="#fff"/>
+                <g class="ws-cutaway">
+                  <rect class="o" x="420" y="146" width="150" height="24" rx="6" fill="#0F2878" stroke-width="4"/>
+                  <rect x="422" y="148" width="146" height="20" rx="5" fill="#7CE7FF" fill-opacity="0.45" data-wet="fill"/>
+                  <path d="M428 150l12 16M444 150l12 16M460 150l12 16M476 150l12 16M492 150l12 16M508 150l12 16M524 150l12 16M540 150l12 16M556 150l9 12" stroke="#8FA6FF" stroke-width="3" stroke-linecap="round"/>
+                </g>
+                <rect class="o" x="370" y="134" width="22" height="48" rx="6" fill="#1636A0"/>
+                <rect x="374" y="140" width="5" height="36" rx="2.5" fill="#3A5BD0"/>
+                <rect class="o" x="590" y="134" width="22" height="48" rx="6" fill="#1636A0"/>
+                <rect class="o" x="356" y="150" width="16" height="16" rx="3" fill="#E3A93C"/>
+                <rect class="o" x="610" y="150" width="16" height="16" rx="3" fill="#E3A93C"/>
+              </g>
+
+              <g class="ws-part" id="ws-part-di" data-explode="200 0" data-in="566 124" data-out="648 812" data-anchor="636 250">
+                <rect class="o" x="558" y="122" width="16" height="32" rx="3" fill="#E3A93C"/>
+                <rect class="o" x="602" y="128" width="14" height="26" rx="3" fill="#8D9AB4"/>
+                <rect class="o" x="545" y="158" width="88" height="696" rx="10" fill="#C2CCDD"/>
+                <rect x="604" y="166" width="18" height="680" fill="#8D9AB4"/>
+                <rect x="622" y="166" width="6" height="680" fill="#6E7B96"/>
+                <rect x="555" y="166" width="10" height="680" rx="5" fill="#F3F6FB"/>
+                <rect x="571" y="166" width="4" height="680" rx="2" fill="#F3F6FB" opacity="0.6"/>
+                <g class="ws-cutaway">
+                  <rect class="o" x="557" y="478" width="64" height="138" rx="10" fill="#132A6B" stroke-width="4"/>
+                  <rect x="561" y="482" width="56" height="130" rx="8" fill="#7CE7FF" fill-opacity="0.5" data-wet="fill"/>
+                  <rect x="561" y="482" width="56" height="130" rx="8" fill="url(#ws-resin)"/>
+                </g>
+                <rect class="o" x="539" y="150" width="100" height="26" rx="6" fill="#1B2233"/>
+                <rect class="o" x="539" y="832" width="100" height="26" rx="6" fill="#1B2233"/>
+                <rect class="o" x="541" y="294" width="96" height="18" rx="4" fill="#1B2233"/>
+                <rect class="o" x="541" y="634" width="96" height="18" rx="4" fill="#1B2233"/>
+                <g fill="#8D9AB4">
+                  <circle cx="549" cy="163" r="3.5"/><circle cx="629" cy="163" r="3.5"/>
+                  <circle cx="549" cy="303" r="3.5"/><circle cx="629" cy="303" r="3.5"/>
+                  <circle cx="549" cy="643" r="3.5"/><circle cx="629" cy="643" r="3.5"/>
+                  <circle cx="549" cy="845" r="3.5"/><circle cx="629" cy="845" r="3.5"/>
+                </g>
+                <circle class="o" cx="589" cy="400" r="37" fill="#fff" stroke-width="4"/>
+                <g transform="translate(558 369) scale(0.62)">
+                  <circle cx="50" cy="50" r="50" fill="#1636A0"/>
+                  <rect x="22.4" y="44.8" width="17.3" height="36.6" fill="#fff"/>
+                  <rect x="42.1" y="25.9" width="19.3" height="55.5" fill="#fff"/>
+                  <rect x="63.8" y="37.9" width="14.8" height="43.5" fill="#fff"/>
+                  <rect x="53.6" y="41.2" width="4.2" height="5.2" fill="#5DB83A"/>
+                  <rect x="15.5" y="81" width="69" height="2.8" rx="1.4" fill="#fff"/>
+                  <path d="M75.9 10.5C78.144 18.456 78.144 18.456 86.1 20.7C78.144 22.944 78.144 22.944 75.9 30.9C73.656 22.944 73.656 22.944 65.7 20.7C73.656 18.456 73.656 18.456 75.9 10.5Z" fill="#5DB83A"/>
+                </g>
+                <rect class="o" x="630" y="804" width="18" height="16" rx="3" fill="#E3A93C"/>
+              </g>
+
+              <g class="ws-part" id="ws-part-pump" data-explode="235 15" data-in="628 832" data-out="790 806" data-anchor="772 846">
+                <ellipse cx="758" cy="830" rx="32" ry="20" fill="none" stroke="#0A1428" stroke-width="14"/>
+                <ellipse cx="758" cy="830" rx="32" ry="20" fill="none" stroke="#2B3754" stroke-width="6"/>
+                <ellipse cx="764" cy="822" rx="30" ry="18" fill="none" stroke="#0A1428" stroke-width="14"/>
+                <ellipse cx="764" cy="822" rx="30" ry="18" fill="none" stroke="#2B3754" stroke-width="6"/>
+                <path d="M764 805q8-2 16 0" stroke="#51648F" stroke-width="3" stroke-linecap="round" fill="none"/>
+                <rect class="o" x="650" y="784" width="60" height="32" rx="10" fill="#C2CCDD"/>
+                <path d="M662 790v20M674 790v20M686 790v20M698 790v20" stroke="#8D9AB4" stroke-width="3" stroke-linecap="round"/>
+                <rect class="o" x="640" y="812" width="86" height="44" rx="8" fill="#1636A0"/>
+                <rect x="702" y="818" width="16" height="32" rx="4" fill="#0F2878"/>
+                <rect x="648" y="818" width="7" height="32" rx="3.5" fill="#3A5BD0"/>
+                <circle cx="686" cy="834" r="5.5" fill="#5DB83A"/>
+                <rect class="o" x="628" y="826" width="14" height="12" rx="2" fill="#E3A93C"/>
+                <rect class="o" x="724" y="814" width="14" height="12" rx="2" fill="#E3A93C"/>
+              </g>
+
+              <g class="ws-part" id="ws-part-sediment" data-explode="-205 15" data-in="362 486" data-out="488 468" data-anchor="388 596">
+                <rect class="o" x="362" y="477" width="22" height="18" rx="3" fill="#E3A93C"/>
+                <rect class="o" x="470" y="460" width="18" height="16" rx="3" fill="#E3A93C"/>
+                <rect class="o" x="378" y="458" width="96" height="40" rx="8" fill="#1B2233"/>
+                <rect x="386" y="464" width="80" height="6" rx="3" fill="#39465F"/>
+                <path class="o" d="M388 498H464V670Q464 694 440 694H412Q388 694 388 670Z" fill="#5B7096"/>
+                <rect x="444" y="508" width="13" height="172" rx="6.5" fill="#435679"/>
+                <rect x="396" y="508" width="9" height="166" rx="4.5" fill="#8EA2C6"/>
+                <rect class="o" x="383" y="496" width="86" height="14" rx="3" fill="#435679" stroke-width="4"/>
+              </g>
+
+              <g class="ws-part" id="ws-part-carbon" data-explode="-205 -35" data-in="488 236" data-out="426 196">
+                <rect class="o" x="470" y="228" width="18" height="16" rx="3" fill="#E3A93C"/>
+                <rect class="o" x="417" y="196" width="18" height="16" rx="3" fill="#E3A93C"/>
+                <rect class="o" x="384" y="210" width="88" height="34" rx="8" fill="#1B2233"/>
+                <rect x="392" y="215" width="72" height="5" rx="2.5" fill="#39465F"/>
+                <path d="M396 254H456V392Q456 406 442 406H410Q396 406 396 392Z" fill="#7CE7FF" fill-opacity="0.55" data-wet="fill"/>
+                <rect x="412" y="250" width="28" height="150" rx="5" fill="#1E2433"/>
+                <rect x="417" y="256" width="6" height="138" rx="3" fill="#3A465E"/>
+                <rect x="409" y="246" width="34" height="8" rx="2" fill="#E9EEF6"/>
+                <rect x="409" y="396" width="34" height="8" rx="2" fill="#E9EEF6"/>
+                <path class="o" d="M392 244H460V392Q460 414 438 414H414Q392 414 392 392Z" fill="#CFE4FF" fill-opacity="0.16"/>
+                <rect x="399" y="256" width="6" height="136" rx="3" fill="#fff" opacity="0.55"/>
+                <rect class="o" x="388" y="242" width="80" height="12" rx="3" fill="#1B2233" stroke-width="4"/>
+              </g>
+
+              <g class="ws-part" id="ws-part-hose" data-explode="-215 75" data-in="290 700" data-out="364 486" data-anchor="316 560">
+                <path d="M364 486C326 486 312 512 314 552C316 598 356 612 344 652C336 680 314 694 298 698" stroke="#0A1428" stroke-width="30" stroke-linecap="round" fill="none"/>
+                <path d="M364 486C326 486 312 512 314 552C316 598 356 612 344 652C336 680 314 694 298 698" stroke="#5DB83A" stroke-width="17" stroke-linecap="round" fill="none"/>
+                <path d="M364 486C326 486 312 512 314 552C316 598 356 612 344 652C336 680 314 694 298 698" stroke="#3D8C22" stroke-width="4" stroke-linecap="round" fill="none" transform="translate(3 3)"/>
+                <path d="M364 486C326 486 312 512 314 552C316 598 356 612 344 652C336 680 314 694 298 698" stroke="#7CE7FF" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 15" fill="none" class="ws-hose-flow" data-wet="stroke"/>
+                <g transform="rotate(-25 292 700)">
+                  <rect class="o" x="276" y="688" width="30" height="24" rx="4" fill="#E3A93C"/>
+                  <path d="M285 691v18M293 691v18M301 691v18" stroke="#B57F1F" stroke-width="3"/>
+                </g>
+              </g>
+
+              <g class="ws-wheel">
+                <circle class="o" cx="384" cy="850" r="50" fill="#121827"/>
+                <circle cx="384" cy="850" r="42" fill="none" stroke="#273046" stroke-width="5" stroke-dasharray="7 9"/>
+                <circle cx="384" cy="850" r="31" fill="#2A3448"/>
+                <circle cx="384" cy="850" r="22" fill="#121827"/>
+                <path d="M384 828V872M362 850H406M368 834L400 866M400 834L368 866" stroke="#2A3448" stroke-width="6"/>
+                <circle class="o" cx="384" cy="850" r="10" fill="#8D9AB4" stroke-width="4"/>
+                <path d="M346 822A48 48 0 0 1 378 802" stroke="#3A4560" stroke-width="4" stroke-linecap="round" fill="none"/>
+              </g>
+
+              <g data-pipes></g>
+              <g data-streaks></g>
+              <g data-balloons></g>
+            </g>
+
+            <g class="ws-crew" data-scene data-crew>
+              <path d="M222 876C262 902 312 902 372 890" stroke="#0A1428" stroke-width="12" stroke-linecap="round" fill="none"/>
+              <path d="M222 876C262 902 312 902 372 890" stroke="#2B3754" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <g data-arm="back">
+                <path stroke="#0A1428" stroke-width="24" stroke-linecap="round" fill="none"/>
+                <path stroke="#141B2B" stroke-width="14" stroke-linecap="round" fill="none"/>
+                <circle class="o" r="10" fill="#C98A5E" stroke-width="4"/>
+              </g>
+              <g class="ws-operator">
+                <rect class="o" x="290" y="756" width="23" height="134" rx="10" fill="#24324F"/>
+                <rect class="o" x="322" y="756" width="23" height="134" rx="10" fill="#24324F"/>
+                <path class="o" d="M282 884H316Q322 884 322 892V896H282Z" fill="#121827"/>
+                <path class="o" d="M318 884H352Q360 884 360 892V896H318Z" fill="#121827"/>
+                <rect class="o" x="280" y="648" width="76" height="124" rx="22" fill="#1B2233"/>
+                <rect x="289" y="662" width="8" height="94" rx="4" fill="#2E3A55"/>
+                <use href="#ws-sparkle" transform="translate(328 704) scale(1.4)" fill="#5DB83A"/>
+                <circle class="o" cx="318" cy="618" r="26" fill="#D99A6C"/>
+                <circle cx="306" cy="622" r="6" fill="#C98A5E"/>
+                <circle cx="334" cy="613" r="3.5" fill="#0A1428"/>
+                <path class="o" d="M292 614Q292 586 320 586Q346 588 345 612Z" fill="#5DB83A"/>
+                <path class="o" d="M338 600L366 586Q372 596 362 602L342 612Z" fill="#5DB83A"/>
+              </g>
+              <g data-pole>
+                <g data-pole-seg><line stroke="#0A1428" stroke-width="22" stroke-linecap="round"/><line stroke="#2B3754" stroke-width="13" stroke-linecap="round"/></g>
+                <g data-pole-seg><line stroke="#0A1428" stroke-width="19" stroke-linecap="round"/><line stroke="#2B3754" stroke-width="10" stroke-linecap="round"/></g>
+                <g data-pole-seg><line stroke="#0A1428" stroke-width="16" stroke-linecap="round"/><line stroke="#2B3754" stroke-width="8" stroke-linecap="round"/></g>
+                <g data-pole-seg><line stroke="#0A1428" stroke-width="13" stroke-linecap="round"/><line stroke="#2B3754" stroke-width="6" stroke-linecap="round"/></g>
+                <g data-pole-hose><line stroke="#0A1428" stroke-width="8" stroke-linecap="round"/><line stroke="#7CE7FF" stroke-width="3" stroke-linecap="round"/></g>
+                <rect class="o" x="-14" y="-6" width="28" height="12" rx="3" fill="#121827" stroke-width="3" data-collar/>
+                <rect class="o" x="-12" y="-5" width="24" height="10" rx="3" fill="#121827" stroke-width="3" data-collar/>
+                <rect class="o" x="-10" y="-5" width="20" height="10" rx="3" fill="#121827" stroke-width="3" data-collar/>
+              </g>
+              <g data-arm="front">
+                <path stroke="#0A1428" stroke-width="24" stroke-linecap="round" fill="none"/>
+                <path stroke="#1B2233" stroke-width="14" stroke-linecap="round" fill="none"/>
+                <circle class="o" r="10" fill="#D99A6C" stroke-width="4"/>
+              </g>
+              <g data-brush>
+                <path d="M0 0V-18" stroke="#0A1428" stroke-width="16" stroke-linecap="round"/>
+                <path d="M0 0V-18" stroke="#121827" stroke-width="8" stroke-linecap="round"/>
+                <path d="M-46 -46v-12M-36 -46v-12M-26 -46v-12M-16 -46v-12M-6 -46v-12M4 -46v-12M14 -46v-12M24 -46v-12M34 -46v-12M44 -46v-12" stroke="#E9EEF6" stroke-width="4" stroke-linecap="round"/>
+                <rect class="o" x="-52" y="-46" width="104" height="28" rx="9" fill="#1636A0"/>
+                <rect x="-44" y="-41" width="88" height="5" rx="2.5" fill="#3A5BD0"/>
+                <g data-fan>
+                  <path d="M-26 -64L-62 -108H-6ZM26 -64L6 -108H62Z" fill="#7CE7FF" opacity="0.5"/>
+                </g>
+                <g data-jets>
+                  <path d="M-26 -66l-10 -22M-26 -66v-26M-26 -66l10 -22M26 -66l-10 -22M26 -66v-26M26 -66l10 -22" stroke="#7CE7FF" stroke-width="3.5" stroke-linecap="round"/>
+                </g>
+                <circle class="o" cx="-26" cy="-62" r="5" fill="#7CE7FF" stroke-width="3"/>
+                <circle class="o" cx="26" cy="-62" r="5" fill="#7CE7FF" stroke-width="3"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <svg class="ws-leaders" aria-hidden="true" focusable="false" data-leaders></svg>
+      <p class="ws-cue" aria-hidden="true" data-cue>Scroll to take it apart</p>
+      <div class="ws-meter" aria-hidden="true" data-meter>
+        <span class="ws-meter__label">TDS</span>
+        <span class="ws-meter__value" data-meter-value>180</span>
+        <span class="ws-meter__unit">ppm</span>
+        <span class="ws-meter__note">Illustrative</span>
+      </div>
+
+      <ol class="ws-stages" role="list">
+        <li class="ws-step" data-stage="hose" data-parts="ws-part-hose" data-tds="180" data-water="#A38B5C">
+          <div class="ws-card">
+            <h3><span class="ws-num" aria-hidden="true">01</span> Tap water in</h3>
+            <div class="ws-more"><div>
+              <p>A garden hose hooks the cart to an outdoor tap. Tap water carries dissolved minerals, and minerals are what leave spots.</p>
+              <p class="ws-tds">TDS 180 ppm</p>
+            </div></div>
+          </div>
+        </li>
+        <li class="ws-step" data-stage="filters" data-parts="ws-part-sediment ws-part-carbon" data-tds="176" data-water="#93A383">
+          <div class="ws-card">
+            <h3><span class="ws-num" aria-hidden="true">02</span> Sediment + carbon pre-filter</h3>
+            <div class="ws-more"><div>
+              <p>Two housings catch sand, grit and rust, and the carbon soaks up chlorine. Dissolved minerals slip through, so the meter barely moves.</p>
+              <p class="ws-tds">TDS 176 ppm</p>
+            </div></div>
+          </div>
+        </li>
+        <li class="ws-step" data-stage="ro" data-parts="ws-part-ro" data-tds="9" data-water="#A9DDEB">
+          <div class="ws-card">
+            <h3><span class="ws-num" aria-hidden="true">03</span> Reverse osmosis membrane</h3>
+            <div class="ws-more"><div>
+              <p>Pressure pushes the water through a membrane so tight that most dissolved minerals can't follow.</p>
+              <p class="ws-tds">TDS 009 ppm</p>
+            </div></div>
+          </div>
+        </li>
+        <li class="ws-step" data-stage="di" data-parts="ws-part-di" data-tds="0" data-water="#7CE7FF">
+          <div class="ws-card">
+            <h3><span class="ws-num" aria-hidden="true">04</span> DI resin vessel</h3>
+            <div class="ws-more"><div>
+              <p>Resin beads grab the last stray minerals and polish it to pure water. The meter hits zero.</p>
+              <p class="ws-tds">TDS 000 ppm</p>
+            </div></div>
+          </div>
+        </li>
+        <li class="ws-step" data-stage="pump" data-parts="ws-part-pump" data-tds="0" data-water="#7CE7FF">
+          <div class="ws-card">
+            <h3><span class="ws-num" aria-hidden="true">05</span> Pump and hose</h3>
+            <div class="ws-more"><div>
+              <p>The pump pushes the pure water up a hose that runs inside or along the pole.</p>
+              <p class="ws-tds">TDS 000 ppm</p>
+            </div></div>
+          </div>
+        </li>
+        <li class="ws-step" data-stage="pole" data-parts="ws-part-pole" data-tds="0" data-water="#7CE7FF">
+          <div class="ws-card">
+            <h3><span class="ws-num" aria-hidden="true">06</span> Telescopic pole and brush</h3>
+            <div class="ws-more"><div>
+              <p>The pole slides out to reach high windows while we stay on the ground. Jets in the brush head spray pure water where we scrub.</p>
+              <p class="ws-tds">TDS 000 ppm</p>
+            </div></div>
+          </div>
+        </li>
+      </ol>
+
+      <div class="ws-wash">
+        <h3 class="ws-wash__title">Three steps at the window.</h3>
+        <ol class="ws-steps" role="list">
+          <li class="ws-step" data-wash-step="frames">
+            <div class="ws-card">
+              <h4><span class="ws-num" aria-hidden="true">1</span> Scrub the frames</h4>
+              <div class="ws-more"><div>
+                <p>Frames go first, so their dirt can't drip onto clean glass later.</p>
+              </div></div>
+            </div>
+          </li>
+          <li class="ws-step" data-wash-step="glass">
+            <div class="ws-card">
+              <h4><span class="ws-num" aria-hidden="true">2</span> Scrub the glass</h4>
+              <div class="ws-more"><div>
+                <p>Light pressure on the brush loosens dirt and grime across the pane.</p>
+              </div></div>
+            </div>
+          </li>
+          <li class="ws-step" data-wash-step="rinse">
+            <div class="ws-card">
+              <h4><span class="ws-num" aria-hidden="true">3</span> Rinse and walk away</h4>
+              <div class="ws-more"><div>
+                <p>We lift the brush off the glass and fan pure water across it. The water sheets off and the pane air-dries without spots.</p>
+              </div></div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="ws-limits theme-blue">
+    <div class="container">
+      <div class="section-head">
+        <h3 class="h2" data-split>What pure water<br>can and can't do.</h3>
+      </div>
+      <ul class="ws-limits__grid" role="list" data-stagger>
+        <li class="card ws-limit">
+          <h4><span class="ws-limit__icon ws-limit__icon--pro" aria-hidden="true"></span>Safer and faster</h4>
+          <p>The pole cuts down ladder work on upper floors. No buckets to haul from window to window.</p>
+        </li>
+        <li class="card ws-limit">
+          <h4><span class="ws-limit__icon ws-limit__icon--pro" aria-hidden="true"></span>No harsh soaps</h4>
+          <p>Pure water handles routine dirt and exterior dust on its own, with no chemical residue left on the glass.</p>
+        </li>
+        <li class="card ws-limit ws-limit--limit">
+          <h4><span class="ws-limit__icon ws-limit__icon--limit" aria-hidden="true">!</span>Not for heavy paint or baked-on gunk</h4>
+          <p>Paint overspray, heavy sap or thick mineral buildup may still need scraping or detail work.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
