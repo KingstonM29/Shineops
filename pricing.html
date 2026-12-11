@@ -31,10 +31,9 @@
     <nav class="site-nav" aria-label="Main">
       <ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="how-we-wash.html">How we wash</a></li>
-        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About me</a></li>
+        <li><a href="services.html">Our services</a></li>
         <li><a href="pricing.html" aria-current="page">Pricing</a></li>
-        <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
@@ -50,11 +49,10 @@
   <nav aria-label="Mobile">
     <ul>
       <li><a href="index.html"><span class="num" aria-hidden="true">01</span>Home</a></li>
-      <li><a href="how-we-wash.html"><span class="num" aria-hidden="true">02</span>How we wash</a></li>
-      <li><a href="services.html"><span class="num" aria-hidden="true">03</span>Services</a></li>
+      <li><a href="about.html"><span class="num" aria-hidden="true">02</span>About me</a></li>
+      <li><a href="services.html"><span class="num" aria-hidden="true">03</span>Our services</a></li>
       <li><a href="pricing.html" aria-current="page"><span class="num" aria-hidden="true">04</span>Pricing</a></li>
-      <li><a href="about.html"><span class="num" aria-hidden="true">05</span>About</a></li>
-      <li><a href="contact.html"><span class="num" aria-hidden="true">06</span>Contact</a></li>
+      <li><a href="contact.html"><span class="num" aria-hidden="true">05</span>Contact</a></li>
     </ul>
   </nav>
   <a class="btn btn--primary btn--large" href="pricing.html">Get a quote <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -66,6 +64,129 @@
 <!-- /partial:header -->
 
 <main id="main" tabindex="-1">
+  <section class="page-hero pricing-hero" aria-labelledby="pricing-title">
+    <div class="container">
+      <h1 id="pricing-title" data-split>Your price.<br>Right now.</h1>
+      <p class="lead" data-reveal data-reveal-delay="0.15">Slide to your window count, pick the sides, and that&rsquo;s your price.</p>
+    </div>
+  </section>
+
+  <section class="calc-section" aria-labelledby="calc-title">
+    <div class="container">
+      <h2 id="calc-title" class="sr-only">Quote calculator</h2>
+      <div class="calc" data-calc>
+        <div class="calc__controls">
+          <div class="calc__windows">
+            <div class="calc__head">
+              <label class="calc__label" for="windows">How many windows?</label>
+              <output class="calc__count" for="windows" aria-hidden="true" data-windows-out>20</output>
+            </div>
+            <input class="calc__range" type="range" id="windows" name="windows" min="5" max="100" step="1" value="20" aria-valuetext="20 windows" style="--fill: 15.79%" data-windows>
+            <div class="calc__scale" aria-hidden="true"><span>5</span><span>100</span></div>
+          </div>
+          <fieldset class="calc__sides">
+            <legend class="calc__label">Which sides?</legend>
+            <div class="segmented">
+              <input type="radio" id="sides-outside" name="sides" value="outside" checked><label for="sides-outside">Outside</label>
+              <input type="radio" id="sides-inside" name="sides" value="inside"><label for="sides-inside">Inside</label>
+              <input type="radio" id="sides-both" name="sides" value="both"><label for="sides-both">Both</label>
+            </div>
+            <p class="calc__rates">Outside <span data-rate="outside">$9</span> a window. Inside <span data-rate="inside">$7</span>. Both <span data-rate="both">$16</span>.</p>
+          </fieldset>
+        </div>
+
+        <div class="readout">
+          <div class="readout__glass">
+            <p class="readout__label"><span>Your price</span><span>CAD</span></p>
+            <p class="readout__price" aria-hidden="true"><span class="readout__currency">$</span><span data-price>180</span></p>
+            <p class="sr-only" aria-live="polite" data-price-live>$180 for 20 windows, outside only.</p>
+            <p class="readout__breakdown" data-breakdown>20 windows &times; $9 outside</p>
+            <p class="readout__minimum" data-minimum hidden></p>
+            <span class="readout__glint" aria-hidden="true"><span class="readout__sweep" data-glint><span class="readout__band"></span><span class="readout__flare"><span></span></span></span></span>
+          </div>
+        </div>
+
+        <div class="calc__actions">
+          <a class="btn btn--primary btn--large" href="contact.html?windows=20&amp;sides=outside" data-book>Book this quote <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <p class="calc__promise">No hidden fees. The number you see is the number you pay.</p>
+          <p class="calc__note"><span class="tbc">[Sample rates: owner to confirm <span data-rate="outside">$9</span> outside, <span data-rate="inside">$7</span> inside and the <span data-rate="minimum">$149</span> minimum before launch]</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section theme-blue count" aria-labelledby="count-title">
+    <div class="container count__grid">
+      <div class="count__copy">
+        <div class="section-head">
+          <h2 id="count-title" data-split>Count your<br>windows.</h2>
+        </div>
+        <ol class="count__steps" role="list" data-stagger>
+          <li>
+            <h3>Walk around the outside.</h3>
+            <p>Count every window you can see, floor by floor. <span class="tbc">[Owner to confirm what counts as one window: each pane, each sash or each frame]</span></p>
+          </li>
+          <li>
+            <h3>Odd one? Leave it out.</h3>
+            <p>Skylights, glass doors and odd shapes stay out of the count. Tell us about them in the quote form.</p>
+          </li>
+          <li>
+            <h3>Over 100 windows?</h3>
+            <p>The slider stops at 100. <a href="contact.html">Send us the details</a> and we'll quote the whole building.</p>
+          </li>
+        </ol>
+      </div>
+      <figure class="count__demo">
+        <div class="facade" aria-hidden="true" data-facade>
+          <span class="facade__sparkle"></span>
+          <ol class="facade__panes">
+            <li><span>1</span></li><li><span>2</span></li><li><span>3</span></li><li><span>4</span></li>
+            <li><span>5</span></li><li><span>6</span></li><li><span>7</span></li><li class="is-lit"><span>8</span></li>
+          </ol>
+          <span class="facade__ground"></span>
+        </div>
+        <figcaption><span class="count__total" aria-hidden="true" data-facade-total>8</span> Two floors, four across. Eight windows.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section theme-light included" aria-labelledby="included-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="included-title" data-split>What's in<br>the price.</h2>
+      </div>
+      <div class="included__grid" data-stagger>
+        <article class="card included__card">
+          <p class="included__rate"><span data-rate="outside">$9</span> a window</p>
+          <h3>Outside</h3>
+          <p>Frames and glass scrubbed with a soft brush on a water-fed pole, then rinsed with pure water that dries spot-free. No soap. No ladders for the upper floors.</p>
+        </article>
+        <article class="card included__card">
+          <p class="included__rate"><span data-rate="inside">$7</span> a window</p>
+          <h3>Inside</h3>
+          <p>The inside of every window you counted. <span class="tbc">[Owner to confirm the inside method and whether sills are wiped]</span></p>
+        </article>
+        <article class="card included__card">
+          <p class="included__rate"><span data-rate="minimum">$149</span> minimum visit</p>
+          <h3>The promise</h3>
+          <p>Streak-free or we come back. Free. The price on the glass is the price on the bill. <span class="tbc">[Owner to confirm: GST included or added on top]</span></p>
+        </article>
+      </div>
+      <p class="included__extras">Need screens and tracks, eavestroughs or a post-construction clean-up too? <a href="services.html">See the services</a>, then add them in the quote form and we'll price them with your windows.</p>
+    </div>
+  </section>
+
+  <section class="cta-band pricing-cta" aria-labelledby="cta-title">
+    <span class="cta-band__sparkle" aria-hidden="true"></span>
+    <div class="container">
+      <h2 id="cta-title" data-split>Got your number?<br>Book it.</h2>
+      <p class="lead">We reply within one business day.</p>
+      <div class="actions">
+        <a class="btn btn--primary btn--large" href="contact.html?windows=20&amp;sides=outside" data-book>Book this quote <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn--secondary btn--large" href="tel:+17809645427">Call (780) 964-5427</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <!-- partial:footer -->
@@ -80,10 +201,9 @@
         <h2>Site</h2>
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="how-we-wash.html">How we wash</a></li>
-          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About me</a></li>
+          <li><a href="services.html">Our services</a></li>
           <li><a href="pricing.html">Pricing</a></li>
-          <li><a href="about.html">About</a></li>
           <li><a href="index.html#reviews">Reviews</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -105,6 +225,8 @@
       <p>&copy; <span data-year>2026</span> ShineOps Window Cleaning. Edmonton, Alberta.</p>
       <p>Streak-free or we come back. Free.</p>
     </div>
+    <!-- FlowKM's URL goes in data-href; site.js turns the credit into a link once it is set. -->
+    <p class="powered-by" data-powered-by data-href="">Powered by FlowKM</p>
   </div>
 </footer>
 <!-- /partial:footer -->
