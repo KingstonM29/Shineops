@@ -64,6 +64,8 @@ export function initHero(root) {
   let frameCount = 0;
   const rand = mulberry32(42);
 
+  // Where the gleam's sparkle lands: top right on wide screens, clear of the headline on narrow ones.
+  const sparkleAt = () => (w < 720 ? { x: w * 0.86, y: h * 0.6 } : { x: w * 0.9, y: h * 0.22 });
   const brushWidth = () => Math.max(110, Math.min(w * 0.42, h * 0.26, 300));
   // Where the brush waits during the handoff: over the dirty side, fully in view.
   const rest = (bob = 0) => ({ x: Math.min(REST.x * w, w - brushWidth() / 2 - 12), y: REST.y * h + bob });
@@ -366,7 +368,10 @@ export function initHero(root) {
     for (const d of drips) drawDrip(ctx, d);
     if (brush) drawBrush(ctx, { ...brush, width: brushWidth(), anchor: anchorFor(brush.x), time: now });
     if (gleam) drawGleam(ctx, (now - gleam.start) / 1400);
-    if (state === 'clean' && (reducedMotion || gleam === false)) drawSparkle(ctx, w * 0.9, h * 0.22, Math.min(w, h) * 0.035, 'rgba(255, 255, 255, 0.9)');
+    if (state === 'clean' && (reducedMotion || gleam === false)) {
+      const at = sparkleAt();
+      drawSparkle(ctx, at.x, at.y, Math.min(w, h) * 0.035, 'rgba(255, 255, 255, 0.9)');
+    }
   }
 
   function drawDrip(c, d) {
@@ -396,7 +401,8 @@ export function initHero(root) {
     const s = Math.sin(Math.min(1, p * 1.4) * Math.PI);
     const r = Math.min(w, h) * (0.03 + 0.05 * s);
     c.save();
-    c.translate(w * 0.9, h * 0.22);
+    const at = sparkleAt();
+    c.translate(at.x, at.y);
     c.rotate(p * 0.8);
     drawSparkle(c, 0, 0, Math.max(r, Math.min(w, h) * 0.035), `rgba(255, 255, 255, ${0.6 + 0.4 * s})`);
     drawSparkle(c, 0, 0, Math.max(r, Math.min(w, h) * 0.035) * 0.45, `rgba(93, 184, 58, ${s})`);
