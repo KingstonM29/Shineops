@@ -1,1 +1,263 @@
-/* services.html */
+/* services.html: service cards with the rinse reveal, plan options, FAQ accordion. */
+
+/* ---------- Hero ---------- */
+.svc-hero .lead { margin: 0; }
+.svc-hero__method { color: var(--muted); }
+.svc-section { padding-top: calc(var(--section-y) * 0.6); }
+
+/* ---------- Card grid: 1 wide, 2 halves, 3 thirds ---------- */
+.svc-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(1rem, 1.6vw, 1.5rem);
+  list-style: none;
+}
+.svc {
+  --p: -4;
+  --edge: calc(var(--p) * 1%);
+  position: relative;
+  display: grid;
+  grid-column: span 2;
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+}
+.svc--half { grid-column: span 3; }
+.svc--feature { grid-column: 1 / -1; }
+
+.svc__card { display: flex; flex-direction: column; gap: 1rem; }
+.svc__pitch { margin: 0; font-size: 1.0625rem; line-height: 1.5; color: var(--text); }
+.svc__incl { display: grid; gap: 0.6rem; margin-top: 0.25rem; list-style: none; }
+.svc__incl li { position: relative; padding-left: 1.6rem; font-size: 0.9375rem; line-height: 1.5; color: var(--muted); }
+.svc__incl li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0.3em;
+  width: 0.85rem; height: 0.85rem;
+  background: var(--sparkle-green);
+  -webkit-mask: var(--sparkle) center / contain no-repeat;
+  mask: var(--sparkle) center / contain no-repeat;
+}
+
+/* ---------- Feature card: storefront plans on Shine Blue ---------- */
+.svc--feature .svc__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: clamp(1.75rem, 4vw, 4rem);
+  align-items: start;
+  padding: clamp(1.75rem, 3.5vw, 3.5rem);
+  background:
+    radial-gradient(90% 120% at 100% 0%, rgba(143, 166, 255, 0.3), transparent 60%),
+    var(--shine-blue);
+}
+.svc--feature .svc__main { display: flex; flex-direction: column; gap: 1rem; }
+.svc--feature h3 {
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+  font-weight: 900;
+  font-stretch: 125%;
+  line-height: 1.02;
+}
+.svc--feature .svc__pitch { font-size: var(--fs-lead); }
+.svc--feature .link-arrow { margin-top: 0.5rem; align-self: flex-start; }
+
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; list-style: none; }
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  background: rgba(10, 20, 40, 0.24);
+}
+.plan p { margin: 0; }
+.plan__name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 900;
+  font-stretch: 112%;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.plan__sub {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-stretch: 100%;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  color: var(--muted);
+}
+/* Four panes, one per week. Lit panes are visit weeks, like the lit window in the logo. */
+.plan__weeks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  max-width: 13rem;
+  padding: 4px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.22);
+}
+.plan__weeks i { aspect-ratio: 1 / 1.2; border-radius: 3px; background: rgba(10, 20, 40, 0.55); }
+.plan__weeks i.on { background: var(--sparkle-green); }
+.plan__fit { font-size: 0.9375rem; line-height: 1.5; color: var(--muted); }
+.plan__freq {
+  margin-top: auto !important;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.svc-more { margin: clamp(2rem, 4vw, 3rem) 0 0; font-size: var(--fs-lead); color: var(--muted); }
+
+/* ---------- Rinse reveal ----------
+   --p is the leading edge, in % along the 115deg gradient line (0 = top-left corner, 100 = bottom-right).
+   The card shows through vertical stripes just behind the edge and fills solid further back.
+   services.js tweens --p from -4 to 130 and then drops .is-wet. */
+.svc.is-wet .svc__card {
+  -webkit-mask-image:
+    linear-gradient(115deg, #000 calc(var(--edge) - 30%), transparent calc(var(--edge) - 14%)),
+    linear-gradient(115deg, transparent calc(var(--edge) - 30%), #000 calc(var(--edge) - 22%), #000 var(--edge), transparent var(--edge)),
+    repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 8px);
+  mask-image:
+    linear-gradient(115deg, #000 calc(var(--edge) - 30%), transparent calc(var(--edge) - 14%)),
+    linear-gradient(115deg, transparent calc(var(--edge) - 30%), #000 calc(var(--edge) - 22%), #000 var(--edge), transparent var(--edge)),
+    repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 8px);
+  /* solid ∪ (band ∩ stripes) */
+  -webkit-mask-composite: source-over, source-in;
+  mask-composite: add, intersect;
+}
+.svc__rinse { display: none; }
+.svc.is-wet .svc__rinse {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  pointer-events: none;
+  background: linear-gradient(115deg,
+    transparent calc(var(--edge) - 18%),
+    rgba(124, 231, 255, 0.07) calc(var(--edge) - 10%),
+    rgba(124, 231, 255, 0.32) calc(var(--edge) - 1.4%),
+    rgba(255, 255, 255, 0.95) calc(var(--edge) - 0.35%),
+    rgba(124, 231, 255, 0.35) calc(var(--edge) + 0.6%),
+    transparent calc(var(--edge) + 3%));
+}
+/* Rivulets inside the sheet of water. */
+.svc.is-wet .svc__rinse::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, rgba(124, 231, 255, 0.3) 0 1px, transparent 1px 5px, rgba(255, 255, 255, 0.14) 5px 6px, transparent 6px 11px);
+  -webkit-mask-image: linear-gradient(115deg, transparent calc(var(--edge) - 22%), #000 calc(var(--edge) - 4%), transparent calc(var(--edge) - 0.2%));
+  mask-image: linear-gradient(115deg, transparent calc(var(--edge) - 22%), #000 calc(var(--edge) - 4%), transparent calc(var(--edge) - 0.2%));
+}
+/* The logo's four-point sparkle rides the leading edge. services.js sets its translate. */
+.svc__glint {
+  position: absolute;
+  left: 0; top: 0;
+  width: 3rem; height: 3rem;
+  margin: -1.5rem 0 0 -1.5rem;
+  filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 14px rgba(124, 231, 255, 0.9));
+}
+.svc__star {
+  display: block;
+  width: 100%; height: 100%;
+  background: #fff;
+  -webkit-mask: var(--sparkle) center / contain no-repeat;
+  mask: var(--sparkle) center / contain no-repeat;
+  transform: scale(0);
+}
+
+/* ---------- FAQ ---------- */
+.faq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+.faq-head { margin-bottom: 0; }
+/* The inset lives on the section, so the light panel never sits flush against its text. */
+.faq-section { padding: var(--section-y) var(--gutter); }
+.faq-section > .container { width: min(100%, var(--max)); }
+.faq__item { border-bottom: 1px solid var(--line); }
+.faq__q { margin: 0; font-size: inherit; }
+.faq__q button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  /* 12px of room inside the focus ring; the negative margin keeps the text aligned with its answer. */
+  width: calc(100% + 1.5rem);
+  margin-inline: -0.75rem;
+  padding: 1.35rem 0.75rem;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem);
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.25;
+  text-align: left;
+  transition: color 0.25s;
+}
+.faq__q button:hover { color: var(--shine-blue); }
+.faq__q button:focus-visible { outline-offset: 0; border-radius: 12px; }
+.faq__icon {
+  position: relative;
+  flex: none;
+  width: 2.5rem; height: 2.5rem;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+}
+.faq__icon::before,
+.faq__icon::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 0.9rem; height: 2px;
+  margin: -1px 0 0 -0.45rem;
+  background: currentColor;
+  transition: transform 0.4s var(--ease-out);
+}
+.faq__icon::after { transform: rotate(90deg); }
+.faq__q button:hover .faq__icon { border-color: var(--shine-blue); }
+.faq__q [aria-expanded="true"] .faq__icon { background: var(--shine-blue); border-color: var(--shine-blue); color: #fff; }
+.faq__q [aria-expanded="true"] .faq__icon::after { transform: rotate(0deg); }
+.faq__a { overflow: hidden; }
+.faq__inner { max-width: 40rem; padding: 0 3.5rem 1.6rem 0; color: var(--muted); }
+.faq__inner p:last-child { margin-bottom: 0; }
+
+/* ---------- Responsive ---------- */
+@media (min-width: 1001px) {
+  .faq-head { position: sticky; top: calc(var(--header-h) + 2rem); }
+}
+@media (max-width: 1080px) {
+  .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .svc, .svc--half { grid-column: span 1; }
+  .svc--feature, .svc:last-child { grid-column: 1 / -1; }
+  .svc--feature .svc__card { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 1000px) {
+  .faq-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 680px) {
+  .svc-grid { grid-template-columns: minmax(0, 1fr); }
+  .svc:last-child { grid-column: auto; }
+  .plans { grid-template-columns: minmax(0, 1fr); }
+  /* A smaller week strip keeps three stacked plans from running three screens tall. */
+  .plan { gap: 0.7rem; padding: 1rem 1.15rem; }
+  .plan__weeks { max-width: 7rem; }
+  .faq__inner { padding-right: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq__icon, .faq__icon::before, .faq__icon::after { transition: none; }
+}
