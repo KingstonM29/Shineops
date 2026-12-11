@@ -3,7 +3,6 @@
 .pricing-hero {
   padding-top: calc(var(--header-h) + clamp(2rem, 5vw, 4.5rem));
   padding-bottom: clamp(2.5rem, 4vw, 3.5rem);
-  background: radial-gradient(80% 70% at 85% 0%, rgba(22, 54, 160, 0.55), transparent 65%), var(--night-glass);
 }
 
 /* ---------- Calculator ---------- */

@@ -2,7 +2,6 @@
 
 .contact-hero {
   padding-bottom: clamp(2.5rem, 5vw, 4rem);
-  background: radial-gradient(80% 70% at 85% 0%, rgba(22, 54, 160, 0.55), transparent 65%), var(--night-glass);
 }
 .contact-hero .lead a { color: var(--frost); font-weight: 700; white-space: nowrap; }
 
