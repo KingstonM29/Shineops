@@ -1,1 +1,248 @@
-/* about.html */
+/* about.html: Jaxon's page. Facts plate, photo slot, promises, the service-area map, safety. */
+
+/* ---------- Hero ---------- */
+.about-hero__copy { display: grid; gap: 1.5rem; }
+.about-facts {
+  display: grid;
+  margin: 0;
+  padding: 0.5rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: rgba(17, 31, 59, 0.7);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.about-facts > div {
+  display: grid;
+  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+  padding: 1rem 0;
+}
+.about-facts > div + div { border-top: 1px solid var(--line); }
+.about-facts dt { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--steel); }
+.about-facts dd { margin: 0; font-family: var(--font-display); font-size: 1.125rem; font-weight: 800; font-stretch: 112%; line-height: 1.3; }
+
+/* ---------- Story and photo slot ---------- */
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+.story__copy { display: grid; gap: 1.25rem; justify-items: start; }
+.story__copy h2 { margin-bottom: 0.5rem; }
+.story__copy p { margin: 0; max-width: 36rem; }
+.story__copy p:not(.lead) { color: var(--muted); }
+
+/* A window pane waiting for Jaxon's photo. */
+.portrait { max-width: 30rem; }
+.portrait__frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  padding: 1.5rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background:
+    linear-gradient(90deg, transparent calc(50% - 3px), var(--mullion) calc(50% - 3px), var(--mullion) calc(50% + 3px), transparent calc(50% + 3px)),
+    linear-gradient(0deg, transparent calc(45% - 3px), var(--mullion) calc(45% - 3px), var(--mullion) calc(45% + 3px), transparent calc(45% + 3px)),
+    linear-gradient(150deg, rgba(22, 54, 160, 0.8), rgba(22, 54, 160, 0.15) 70%),
+    var(--deep-pane);
+}
+.portrait__mono {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 3rem + 8vw, 9rem);
+  font-weight: 900;
+  font-stretch: 125%;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(244, 246, 250, 0.55);
+}
+.portrait__sparkle {
+  position: absolute;
+  top: 1.5rem; right: 1.5rem;
+  width: 2.25rem; height: 2.25rem;
+  background: var(--sparkle-green);
+  -webkit-mask: var(--sparkle) center / contain no-repeat;
+  mask: var(--sparkle) center / contain no-repeat;
+}
+.portrait__soon {
+  position: absolute;
+  left: 1rem; right: 1rem; bottom: 1rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: rgba(10, 20, 40, 0.8);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  text-align: center;
+  color: var(--frost);
+}
+
+/* ---------- Promises on Shine Blue ---------- */
+.values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 3rem) clamp(2rem, 5vw, 5rem);
+  list-style: none;
+}
+.value {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.value h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
+  font-weight: 900;
+  font-stretch: 125%;
+  line-height: 1.05;
+}
+.value h3::before {
+  content: "";
+  flex: none;
+  width: 0.7em; height: 0.7em;
+  background: #fff;
+  -webkit-mask: var(--sparkle) center / contain no-repeat;
+  mask: var(--sparkle) center / contain no-repeat;
+}
+.value p { margin: 0; max-width: 32rem; color: var(--muted); font-size: var(--fs-lead); }
+
+/* ---------- Service-area map ---------- */
+.area {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+}
+.area__map { margin: 0; }
+.area__svg {
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--deep-pane);
+}
+.area__map figcaption { margin-top: 0.75rem; font-size: var(--fs-small); color: var(--muted); }
+
+.area__grid-line { fill: none; stroke: rgba(143, 166, 255, 0.08); stroke-width: 2; }
+.area__ring { fill: none; stroke: rgba(143, 166, 255, 0.35); stroke-width: 2; stroke-dasharray: 3 9; }
+.area__ring-label,
+.pin__label,
+.area__river-label,
+.area__compass text {
+  font-family: var(--font-mono);
+  paint-order: stroke;
+  stroke: var(--deep-pane);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+.area__ring-label { font-size: 20px; fill: var(--sky-tint); text-anchor: middle; }
+.area__river { fill: none; stroke: rgba(124, 231, 255, 0.35); stroke-width: 14; stroke-linecap: round; }
+.area__river-flow { fill: none; stroke: var(--glint-cyan); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 14 22; opacity: 0.85; }
+.area__river-label { font-size: 18px; fill: var(--glint-cyan); }
+.area__ripple { fill: none; stroke: var(--glint-cyan); stroke-width: 3; opacity: 0; }
+.area__reach {
+  stroke: var(--sky-tint);
+  stroke-width: 3;
+  stroke-dasharray: 8 8;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.area__compass path { fill: var(--steel); }
+.area__compass text { font-size: 22px; font-weight: 700; fill: var(--steel); text-anchor: middle; }
+
+/* Pins are drawn by about.js from the list's data-x / data-y. */
+.pin { cursor: default; transition: opacity 0.3s; }
+.pin__dot { fill: var(--sparkle-green); stroke: var(--deep-pane); stroke-width: 4; }
+.pin__dot, .pin__pulse { transform-box: fill-box; transform-origin: center; }
+.pin__dot { transition: transform 0.35s var(--ease-out), fill 0.3s; }
+.pin__pulse { fill: none; stroke: var(--sparkle-green); stroke-width: 3; opacity: 0; }
+.pin__label { font-size: 22px; font-weight: 500; fill: var(--frost); transition: fill 0.3s; }
+.pin--home .pin__label { font-weight: 700; }
+
+.area.has-active .pin:not(.is-active) { opacity: 0.35; }
+.area.has-active .area__reach { opacity: 1; }
+.pin.is-active .pin__dot { transform: scale(1.5); fill: #fff; }
+.pin.is-active .pin__label { fill: var(--sparkle-green); }
+
+.area__map.is-live .pin__pulse { animation: pin-pulse 2.6s var(--ease-out) infinite; animation-delay: calc(var(--i) * -0.33s); }
+.area__map.is-live .area__river-flow { animation: river-flow 2.4s linear infinite; }
+@keyframes river-flow { to { stroke-dashoffset: -36; } }
+@keyframes pin-pulse {
+  from { transform: scale(1); opacity: 0.8; }
+  to { transform: scale(3.4); opacity: 0; }
+}
+
+.area__list { display: grid; gap: 0.25rem; list-style: none; }
+.area__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  transition: background-color 0.25s, border-color 0.25s;
+}
+.area__item + .area__item { border-top-color: var(--line); border-top-left-radius: 0; border-top-right-radius: 0; }
+.area__mark { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--sparkle-green); }
+.area__item[data-home] .area__mark {
+  width: 1.1rem; height: 1.1rem;
+  border-radius: 0;
+  -webkit-mask: var(--sparkle) center / contain no-repeat;
+  mask: var(--sparkle) center / contain no-repeat;
+}
+.area__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.3125rem);
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.2;
+  transition: color 0.25s;
+}
+.area__meta { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--steel); white-space: nowrap; }
+.area__item.is-active { background: rgba(93, 184, 58, 0.1); border-color: var(--sparkle-green); border-radius: 12px; }
+.area__item.is-active .area__name { color: var(--sparkle-green); }
+.area__item:focus-visible { outline-offset: 2px; border-radius: 12px; }
+.area__note { margin: 1.25rem 0 0; padding-inline: 1rem; font-size: var(--fs-small); color: var(--muted); }
+
+/* ---------- Safety ---------- */
+/* The inset lives on the section, so the light panel never sits flush against its text. */
+.about-safety { padding: var(--section-y) var(--gutter); }
+.about-safety > .container { width: min(100%, var(--max)); }
+.about-safety .section-head .lead { margin: 0; color: var(--text); }
+.safety { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); list-style: none; }
+.safety .card { display: grid; gap: 0.75rem; align-content: start; }
+.safety h3 { font-size: var(--fs-h4); font-weight: 800; font-stretch: 112%; }
+.safety p { margin: 0; color: var(--muted); }
+
+
+/* ---------- Responsive ---------- */
+@media (min-width: 1001px) {
+  .about-hero .container { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; column-gap: clamp(2rem, 5vw, 5rem); }
+}
+@media (max-width: 1000px) {
+  .story, .area { grid-template-columns: minmax(0, 1fr); }
+  .portrait { width: min(100%, 24rem); }
+  .safety { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .values { grid-template-columns: minmax(0, 1fr); }
+  .about-facts > div { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+  .pin__label { font-size: 32px; }
+  .area__ring-label { font-size: 26px; }
+  .area__river-label { font-size: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin, .pin__dot, .pin__label, .area__reach, .area__item, .area__name { transition: none; }
+  .area__map.is-live .pin__pulse, .area__map.is-live .area__river-flow { animation: none; }
+}
